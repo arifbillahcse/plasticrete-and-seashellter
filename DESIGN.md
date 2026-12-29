@@ -1,6 +1,6 @@
 # Plasticrete: design direction
 
-Status: draft for approval. Applies to the static HTML/CSS/JS preview, and later to the Laravel version.
+Status: approved for the homepage preview (`design/index.html`). Applies to the static HTML/CSS/JS preview, and later to the Laravel version.
 
 ## 1. The idea
 
@@ -50,7 +50,8 @@ Both are free and open source. Host the font files with the site.
 | Body | 19px | 17px | 1.6 |
 | Label and caption | 15px | 15px | 1.4 |
 
-- Weights: 300 and 800 for display, 500 for labels, 400 for body.
+- Wordmark (proposal): lowercase "plasticrete", each letter heavier than the last. The hero headline builds the same way, word by word.
+- Weights: from 200 to 900 for display, 500 for labels, 400 for body.
 - Reading lines stay between 60 and 75 characters.
 - Sentence case everywhere. No all-caps labels.
 
@@ -154,7 +155,7 @@ Every interactive item has normal, hover, keyboard-focus and disabled states. To
 - Animation is smooth on a mid-range Android phone, or it is simplified until it is.
 - The page is complete and readable if JavaScript fails.
 - Checked at 360, 768, 1280 and 1680px wide.
-- One animation library at most.
+- No animation library. The ring is plain WebGL2, with still photographs as the fallback.
 
 ## 12. Wording rules
 
