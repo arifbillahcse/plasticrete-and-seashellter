@@ -1,0 +1,22 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<!-- Design preview: keep out of search engines. Remove at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // Decide before first paint, so the layout never jumps. Without these classes the page is a complete static version.
+  (function (c) {
+    c.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    c.add('motion');
+    if (window.WebGL2RenderingContext) c.add('animated');
+    try { if (sessionStorage.getItem('layers')) { sessionStorage.removeItem('layers'); c.add('arriving'); } } catch (e) {}
+  })(document.documentElement.classList);
+</script>

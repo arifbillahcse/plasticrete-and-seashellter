@@ -83,7 +83,18 @@ It ends by changing into the **real photograph** of the finished ring, with a li
 - On phones: same four stages, simpler drawing, less sand.
 - With reduced motion turned on: four still pictures in a row, with the same text.
 
-**Everywhere else, motion is quiet:** a short fade-in for photographs, a slight zoom on experiment images, an underline that draws in on links, and a simple menu transition. Nothing loops, bounces or follows the cursor.
+**Other motion always comes from the material:**
+
+| Where | Effect | Idea |
+|---|---|---|
+| Between pages | Blue, sand and charcoal layers cover the page, then lift | Layering |
+| Cut sample | A thin slit opens to a full-screen close-up | Cutting a piece open |
+| Experiments | A second real view slides in on hover | Turning a piece over |
+| Sea trial | Water rises over the text as you scroll | Going under |
+| Concept render | Opens through a growing hexagon | Looking out of a pod |
+| Headlines, menu, quote | Letters go from thin to heavy | Loose becomes solid |
+
+Nothing loops or bounces. Scroll effects follow the visitor's own pace. With reduced motion or no JavaScript, every page is complete and still.
 
 ## 6. Status labels
 

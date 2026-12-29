@@ -13,6 +13,7 @@
   var canvas = document.querySelector('.stage-canvas');
   var photo = document.querySelector('.ring-photo');
   var panels = Array.from(document.querySelectorAll('.panel'));
+  var stepLinks = Array.from(document.querySelectorAll('.step-nav a'));
   var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
 
   // Inner and outer edge of the real ring, every 5 degrees, clockwise from 3 o'clock.
@@ -212,7 +213,8 @@
     if (Math.abs(diff) > .001) energy = 1; else energy = Math.max(0, energy - dt / 6);
     clock += dt * Math.min(1, energy * 2);
     var step = Math.round(now);
-    if (step !== active) { active = step; panels.forEach(function (p) { p.classList.toggle('is-active', +p.dataset.step === step); }); }
+    if (step !== active) { active = step; panels.forEach(function (p) { p.classList.toggle('is-active', +p.dataset.step === step); });
+      stepLinks.forEach(function (a) { if (+a.dataset.go === step) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); }
     stage.classList.toggle('is-real', now > 3.6);
     draw(now, clock);
     if (visible && !lost && (now !== goal || (energy > 0 && now < 2.02))) frame = requestAnimationFrame(tick);
@@ -223,6 +225,8 @@
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(stage);
   canvas.addEventListener('webglcontextlost', function () { lost = true; fallBack(); });
+
+  stepLinks.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); goTo(+a.dataset.go); }); });
 
   // Keyboard users who tab to a link inside a hidden step are taken to that step.
   panels.forEach(function (p) {

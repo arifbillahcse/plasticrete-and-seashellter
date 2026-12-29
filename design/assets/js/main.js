@@ -2,21 +2,18 @@
 (function () {
   'use strict';
 
-  // Mobile menu
-  var button = document.querySelector('.menu-button');
-  var nav = document.getElementById('site-nav');
-  function setMenu(open) {
-    button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? 'Close' : 'Menu';
-    nav.classList.toggle('is-open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+  // Full-screen menu. A native dialog handles focus, Escape and the page behind it.
+  var menu = document.getElementById('menu');
+  document.querySelector('.menu-button').addEventListener('click', function () { menu.showModal(); });
+  menu.querySelector('.menu-close').addEventListener('click', function () { menu.close(); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.close(); });
+  function show(e) {
+    var a = e.target.closest('a[data-photo]');
+    if (!a) return;
+    menu.querySelectorAll('.menu-photos img').forEach(function (img) { img.classList.toggle('is-on', img.dataset.photo === a.dataset.photo); });
   }
-  button.addEventListener('click', function () { setMenu(button.getAttribute('aria-expanded') !== 'true'); });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setMenu(false); button.focus(); }
-  });
-  matchMedia('(min-width: 900px)').addEventListener('change', function () { setMenu(false); });
+  menu.addEventListener('pointerover', show);
+  menu.addEventListener('focusin', show);
 
   // Photo reveals
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -25,13 +22,14 @@
         if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.photo img, .macro img').forEach(function (img) {
+    document.querySelectorAll('.photo:not(.aperture) img:not(.alt)').forEach(function (img) {
       if (img.getBoundingClientRect().top > innerHeight) { img.classList.add('reveal'); io.observe(img); }
     });
   }
 
   // Contact form. Preview only: checks the fields, sends nothing.
   var form = document.querySelector('.form');
+  if (!form) return;
   var status = form.querySelector('.form-status');
   var messages = {
     name: 'Enter your name.', email: 'Enter an email address, like name@example.com.',
