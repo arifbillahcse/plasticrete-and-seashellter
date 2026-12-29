@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seashellter homepage design</title>
+<meta name="claude:search" content="Homepage design for Seashellter, a modular floating architecture concept. Visitors scroll from the ocean surface to the seabed and back, watch hexagonal pods assemble into a floating ring in 3D, and browse architectural renders. Navy, aqua, sand and off-white.">
+<meta name="description" content="Exploring modular floating habitats and innovative architectural concepts for a new relationship between people, structures, and marine environments.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Seashellter, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Seashellter
+  </a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#vision">Vision</a>
+    <a href="#modules">Modules</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#marine">Marine</a>
+    <a href="#research">Research</a>
+    <a href="#about">About</a>
+    <a class="nav-contact" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><g fill="currentColor">
+    <path d="M16 1l4.2 2.4v4.9L16 10.7l-4.2-2.4V3.4z"/><path d="M16 1l4.2 2.4v4.9L16 10.7l-4.2-2.4V3.4z" transform="rotate(60 16 16)"/><path d="M16 1l4.2 2.4v4.9L16 10.7l-4.2-2.4V3.4z" transform="rotate(120 16 16)"/><path d="M16 1l4.2 2.4v4.9L16 10.7l-4.2-2.4V3.4z" transform="rotate(180 16 16)"/><path d="M16 1l4.2 2.4v4.9L16 10.7l-4.2-2.4V3.4z" transform="rotate(240 16 16)"/><path d="M16 1l4.2 2.4v4.9L16 10.7l-4.2-2.4V3.4z" transform="rotate(300 16 16)"/>
+  </g></symbol>
+  <symbol id="hex" viewBox="0 0 18 18"><path d="M9 1.6l6.4 3.7v7.4L9 16.4l-6.4-3.7V5.3z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="hex-live" viewBox="0 0 18 18"><path d="M9 1.6l6.4 3.7v7.4L9 16.4l-6.4-3.7V5.3z" fill="currentColor"/></symbol>
+</svg>
+
+<main id="main">
+
+<!-- ============ 01 Hero ============ -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1><span class="line"><span>Reimagining How We Live</span></span> <span class="line"><span>With the Ocean.</span></span></h1>
+    <div class="hero-side">
+      <p>Exploring modular floating habitats and innovative architectural concepts for a new relationship between people, structures, and marine environments.</p>
+      <div class="actions">
+        <a class="button" href="#vision">Explore the Vision</a>
+        <a class="link" href="#concepts">Discover the Concepts</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-view">
+    <img src="images/hero-waterline.webp" width="1587" height="775" fetchpriority="high" alt="Concept render of a planted floating structure made of sand-coloured hexagonal pods. Rows of pods rise above the sea and more rows continue below the clear water.">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <p class="status hero-status"><svg aria-hidden="true"><use href="#hex"/></svg>Concept render</p>
+  <a class="scroll-cue" href="#intro"><span>Scroll to dive</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ============ 02 Introduction ============ -->
+<section class="intro" id="intro">
+  <figure class="intro-image reveal">
+    <img src="images/human-scale.webp" width="673" height="505" loading="lazy" alt="Render of a person walking between large hexagonal pods, with ferns growing where the pods meet">
+    <figcaption>Each pod is imagined at the scale of a small home.</figcaption>
+  </figure>
+  <div class="intro-text">
+    <h2>Beyond Traditional Architecture.</h2>
+    <p class="lead">Most buildings begin with solid ground. Seashellter begins with water, and with a single part that can be repeated.</p>
+    <p>That part is a hollow, hexagonal pod. Joined edge to edge, pods could form a ring that floats around an open lagoon, with room above the water for people and plants, and surfaces below it for marine life. It is an idea still being worked out, in drawings, models and small experiments.</p>
+    <a class="link" href="#about">About the project</a>
+  </div>
+</section>
+
+<!-- ============ 03 Vision ============ -->
+<section class="vision" id="vision">
+  <header class="vision-head">
+    <h2>A Different Perspective on Ocean Living.</h2>
+    <p class="lead">Five ideas that shape the long-term vision. All of them are proposals.</p>
+  </header>
+  <div class="vision-stage">
+    <div class="vision-images">
+      <img class="on" src="images/lagoon-deck.webp" width="1577" height="775" loading="lazy" alt="Render of a wide planted deck with trees, circling an open lagoon">
+      <img src="images/pod-interior.webp" width="1432" height="1080" loading="lazy" alt="Render of the inside of a pod, with seating, a bed and a view through to the next space">
+      <img src="images/planted-dome.webp" width="1434" height="795" loading="lazy" alt="Render of a dome of many hexagonal pods covered in plants, standing in open sea">
+      <img src="images/waters-edge.webp" width="1888" height="1000" loading="lazy" alt="Render looking down at pods meeting clear water, with the structure continuing below the surface">
+      <img src="images/ring-above.webp" width="1888" height="1000" loading="lazy" alt="Render of a floating ring of long pods around a planted net and an open centre">
+    </div>
+    <div class="vision-list">
+      <div class="idea on"><h3><button type="button" aria-expanded="true">Modular floating habitats</button></h3><div><p>Places to live that are assembled from repeated pods and can grow over time.</p></div></div>
+      <div class="idea"><h3><button type="button" aria-expanded="false">Interconnected living spaces</button></h3><div><p>Private rooms inside each pod, opening onto a deck shared by everyone.</p></div></div>
+      <div class="idea"><h3><button type="button" aria-expanded="false">Floating communities</button></h3><div><p>Many homes in one structure, for people who want to live simply and close together.</p></div></div>
+      <div class="idea"><h3><button type="button" aria-expanded="false">Marine-integrated architecture</button></h3><div><p>A form that carries on below the waterline, designed with sea life in mind.</p></div></div>
+      <div class="idea"><h3><button type="button" aria-expanded="false">Adaptable floating platforms</button></h3><div><p>Rings that could hold gardens, research or aquaculture as well as homes.</p></div></div>
+      <p class="status"><svg aria-hidden="true"><use href="#hex"/></svg>Future vision</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 Modular architecture ============ -->
+<section class="modules" id="modules">
+  <header class="modules-head">
+    <h2>Designed as Modules. Imagined as Communities.</h2>
+    <p class="lead">Keep scrolling to put one together.</p>
+  </header>
+  <div class="assembly">
+    <div class="assembly-stage">
+      <canvas role="img" aria-label="Animated model: one hexagonal pod is joined by others until 36 form a floating ring, then more tiers are added underneath and the view sinks below the water."></canvas>
+      <img class="assembly-fallback" src="images/ring.webp" width="1571" height="775" loading="lazy" alt="Render of long hexagonal pods arranged in a ring on the sea">
+      <ol class="steps">
+        <li class="on"><h3>Individual Modules</h3><p>One pod: a long, hollow hexagon that tapers at both ends.</p></li>
+        <li><h3>Interconnection</h3><p>Flat sides meet flat sides, so each pod can join the next.</p></li>
+        <li><h3>Structural Configuration</h3><p>Thirty-six pods, each turned ten degrees, close into a ring. Lines cross the middle to hold its shape.</p></li>
+        <li><h3>Floating Habitat Concept</h3><p>New tiers slide in underneath and lift the ones above, so the structure grows from the waterline.</p></li>
+      </ol>
+      <p class="assembly-note">Illustrative model based on Pete Abrams’ concept. Not an engineering drawing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Underwater ============ -->
+<div class="under" data-dark>
+
+  <!-- 05 Concepts -->
+  <section class="concepts" id="concepts">
+    <header>
+      <h2>Exploring New Forms of Floating Architecture.</h2>
+      <p class="lead">Different answers to the same question, drawn over several years. None has been built.</p>
+    </header>
+    <div class="concept-grid">
+      <button class="concept c1" type="button" data-concept="0"><span class="frame reveal"><img src="images/ring.webp" width="1571" height="775" loading="lazy" alt="Render of long hexagonal pods arranged in a ring on the sea"></span><span class="concept-title">The Ring</span><span class="concept-meta">Ring-shaped structures</span></button>
+      <button class="concept c2" type="button" data-concept="1"><span class="frame reveal"><img src="images/planted-dome.webp" width="1434" height="795" loading="lazy" alt="Render of a planted dome of pods in open sea"></span><span class="concept-title">Planted Dome</span><span class="concept-meta">Floating habitat concepts</span></button>
+      <button class="concept c3" type="button" data-concept="2"><span class="frame reveal"><img src="images/inner-garden.webp" width="1582" height="775" loading="lazy" alt="Render of palms and trees on the garden deck inside the ring"></span><span class="concept-title">Lagoon Garden</span><span class="concept-meta">Floating platforms</span></button>
+      <button class="concept c4" type="button" data-concept="3"><span class="frame reveal"><img src="images/planted-wall.webp" width="1316" height="986" loading="lazy" alt="Render of bamboo and ferns growing between textured pods"></span><span class="concept-title">Living Wall</span><span class="concept-meta">Modular pods</span></button>
+      <button class="concept c5" type="button" data-concept="4"><span class="frame reveal"><img src="images/canopy.webp" width="1316" height="986" loading="lazy" alt="Render of a planted inner deck under an open hexagonal canopy"></span><span class="concept-title">Hexagon Canopy</span><span class="concept-meta">Ring-shaped structures</span></button>
+    </div>
+  </section>
+
+  <!-- 06 Marine -->
+  <section class="marine" id="marine">
+    <canvas class="drift" aria-hidden="true"></canvas>
+    <div class="marine-text">
+      <h2>Architecture That Connects With the Marine World.</h2>
+      <p class="lead">Much of the idea is out of sight. What happens on those submerged surfaces is the most interesting question the project has, and it is still open.</p>
+    </div>
+    <ul class="questions">
+      <li><h3>Could it work as a reef?</h3><p>Where pods meet, they leave shaded pockets. Would crabs, oysters and young fish use them?</p></li>
+      <li><h3>What would settle on it?</h3><p>The surface is rough with sand, closer to stone than to smooth plastic. Which species would take hold?</p></li>
+      <li><h3>Is it safe for the sea?</h3><p>The material is made from plastic. How it wears in salt, sun and waves has to be measured first.</p></li>
+    </ul>
+    <div class="trial">
+      <p class="status live"><svg aria-hidden="true"><use href="#hex-live"/></svg>Physical experiment, under way</p>
+      <h3>A test pod is in the water now</h3>
+      <p>A football-sized Plasticrete pod is part of a one-year immersion trial in Accabonac Harbor, New York.</p>
+      <a class="link" href="https://seashellter.wordpress.com/2026/12/12/building-on-water-one-pod-at-a-time-growing-living-ecosystems-instead-of-dredging-the-seabed/">Read the December 2026 update</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 07 Plasticrete: the seabed ============ -->
+<section class="seabed" id="material">
+  <svg class="seabed-edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C170 22 330 30 520 62s330 44 520 10 280-48 400-22v71H0z"/></svg>
+  <div class="seabed-inner">
+    <div class="seabed-text">
+      <h2>Exploring Innovative Materials.</h2>
+      <p class="lead">Down here is the other half of the story: sand.</p>
+      <p>Plasticrete is a related project by Pete Abrams. Thin plastic film, the kind used for bags and pallet wrap, is wrapped in layers around a form. Hot sand is poured over it, and the layers fuse into something rigid.</p>
+      <p>Seashellter asks what could be built if parts like these were made larger, and joined together.</p>
+      <a class="link" href="https://plasticrete.org/">Visit Plasticrete</a>
+    </div>
+    <figure class="before reveal"><img src="images/wrapped-form.webp" width="1000" height="1333" loading="lazy" alt="A ring-shaped form wrapped in many layers of clear plastic film, sitting on a small scale"><figcaption>A form wrapped in plastic film, before the sand.</figcaption></figure>
+    <figure class="after reveal"><img src="images/sample-sheet.webp" width="900" height="954" loading="lazy" alt="A rough, sand-coloured sheet of Plasticrete on a wooden deck"><figcaption>A finished sheet sample. Clear film still shows at one corner.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 08 Research ============ -->
+<section class="research" id="research">
+  <header>
+    <h2>An Ongoing Exploration.</h2>
+    <a class="link" href="https://seashellter.wordpress.com/">All articles</a>
+  </header>
+  <div class="articles">
+    <article class="lead-article">
+      <a href="https://seashellter.wordpress.com/2026/12/12/building-on-water-one-pod-at-a-time-growing-living-ecosystems-instead-of-dredging-the-seabed/">
+        <span class="frame reveal"><img src="images/waters-edge.webp" width="1888" height="1000" loading="lazy" alt=""></span>
+        <h3>Building on Water One Pod at a Time</h3>
+      </a>
+      <p>Why the structure grows from below, how 36 pods close a ring, and what the harbor trial is looking for.</p>
+      <time datetime="2026-12-12">12 December 2026</time>
+    </article>
+    <div class="more-articles">
+      <article><h3><a href="https://seashellter.wordpress.com/2026/10/01/a-place-for-making/">A Place for Making</a></h3><p>A proposal to turn a former woodworking factory in Stamford, New York into a shared maker campus.</p><time datetime="2026-10-01">1 October 2026</time></article>
+      <article><h3><a href="https://seashellter.wordpress.com/brooklyn-navy-yard-proposal/">Brooklyn Navy Yard proposal</a></h3><p>Harbor Hexapods: an idea for a living marine ecosystem on a working waterfront.</p><time datetime="2025-05-02">2 May 2025</time></article>
+      <article><h3><a href="https://seashellter.wordpress.com/about/">About Time</a></h3><p>Where the idea came from, and the first description of cells around a shared core.</p><time datetime="2024-02-09">9 February 2024</time></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 About ============ -->
+<section class="about" id="about">
+  <h2>An Idea for a Different Kind of Future.</h2>
+  <blockquote>
+    <p>“My seasteading concept requires that leap of faith, that there is a critical mass of people wanting to live simply, yet comfortably.”</p>
+    <footer>Pete Abrams, <cite>About Time</cite></footer>
+  </blockquote>
+  <div class="about-text">
+    <p>Pete Abrams has spent years working with two things most people ignore: plastic film and sand. In workshops he wraps, heats and unearths new shapes, and writes about what worked and what didn’t.</p>
+    <p>Seashellter is where that work points. He pictures scores of people sharing one floating structure, each with a self-contained home about the size of an RV, gathered around light, air and water.</p>
+    <p>He is open about how much is unresolved, and asks for honest feedback.</p>
+  </div>
+</section>
+
+<!-- ============ 10 Contact ============ -->
+<section class="contact" id="contact" data-dark>
+  <div class="contact-text">
+    <h2>Interested in Exploring the Possibilities?</h2>
+    <p class="lead">Architects, engineers, marine researchers, environmental innovators, designers, and anyone curious about floating architecture: Pete would like to hear from you.</p>
+  </div>
+  <form novalidate>
+    <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="org">Organization (optional)</label><input id="org" name="org" autocomplete="organization"></div>
+    <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" required></div>
+    <div class="field wide"><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></div>
+    <div class="wide form-end"><button class="button light">Send message</button><p role="status"></p></div>
+  </form>
+</section>
+</main>
+
+<footer class="site-footer" data-dark>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Seashellter</a>
+  <p>A conceptual and experimental project by Pete Abrams. Renders show ideas, not finished structures.</p>
+  <nav aria-label="Footer"><a href="#vision">Vision</a><a href="#concepts">Concepts</a><a href="#research">Research</a><a href="https://plasticrete.org/">Plasticrete</a></nav>
+</footer>
+
+<!-- Concept viewer -->
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <button class="viewer-close" type="button">Close</button>
+  <div class="viewer-image"><img alt=""></div>
+  <div class="viewer-text">
+    <div><h2 id="viewer-title"></h2><p class="viewer-category"></p></div>
+    <p class="viewer-description"></p>
+    <p class="status"><svg aria-hidden="true"><use href="#hex"/></svg><span></span></p>
+    <div class="viewer-nav"><button type="button" data-step="-1">Previous image</button><span aria-live="polite"></span><button type="button" data-step="1">Next image</button></div>
+  </div>
+</dialog>
+
+<script src="js/water.js" defer></script>
+<script src="js/assembly.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
