@@ -71,15 +71,110 @@
 
 <main id="main" tabindex="-1">
   <section class="opener" id="top">
-    <div class="opener-photo"><img src="assets/img/silage-section-1280.webp" srcset="assets/img/silage-section-720.webp 720w, assets/img/silage-section-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="Cut section showing many folded black and white film layers fused together" fetchpriority="high"></div>
+    <div class="opener-photo"><img src="assets/img/silage-section-1280.webp" srcset="assets/img/silage-section-720.webp 720w, assets/img/silage-section-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="Cut section showing many folded film layers fused together" fetchpriority="high"></div>
     <div class="opener-text">
       <h1><b style="--w:250">Wrapped.</b> <b style="--w:500">Heated.</b> <b style="--w:900">Cut open.</b></h1>
-      <p class="lead">Every piece made by hand, with what worked and what didn’t.</p>
+      <p class="lead">Twelve pieces made by hand, with what worked and what didn’t.</p>
+      <p class="actions"><a class="button" href="#wall">See the pieces</a></p>
     </div>
     <p class="opener-caption">Farm film, wrapped around itself 36 times and fused. February 2025.</p>
   </section>
 
-  <p class="coming wrap"><span><strong>Page in design.</strong> The full Experiments page is still being made. Until then, there is a short version on the homepage.</span> <a class="button button-outline" href="index.html#experiments">See five pieces</a></p>
+  <section class="wall-section" id="wall" aria-label="All pieces">
+  <form class="filters" aria-label="Filter experiments">
+    <fieldset><legend class="sr">Type of piece</legend>
+      <label><input type="radio" name="type" value="all" checked><span>All <small>12</small></span></label>
+      <label><input type="radio" name="type" value="sample"><span>Samples <small>6</small></span></label>
+      <label><input type="radio" name="type" value="joint"><span>Joints <small>1</small></span></label>
+      <label><input type="radio" name="type" value="ring"><span>Rings <small>2</small></span></label>
+      <label><input type="radio" name="type" value="container"><span>Containers <small>2</small></span></label>
+      <label><input type="radio" name="type" value="tool"><span>Tools <small>1</small></span></label>
+    </fieldset>
+    <label><input type="checkbox" name="wrong"><span>Went wrong <small>3</small></span></label>
+  </form>
+  <div class="wrap">
+  <p class="sr" role="status" id="wall-status"></p>
+  <ul class="wall">
+    <li class="exp" data-type="sample">
+      <div class="photo"><img src="assets/img/x/silo-cover-1-720.webp" srcset="assets/img/x/silo-cover-1-720.webp 720w, assets/img/x/silo-cover-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1706" alt="A cut slice of fused grey film resting on a red power tool" loading="lazy"><img class="alt" src="assets/img/x/silo-cover-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>February 2025</span></p>
+      <h2><a href="experiments/silo-cover.html">Folded silo cover</a></h2>
+      <p>Farm film wrapped around itself 36 times, fused, then cut open.</p>
+    </li>
+    <li class="exp" data-type="sample">
+      <div class="photo"><img src="assets/img/x/workshop-sample-1-720.webp" srcset="assets/img/x/workshop-sample-1-720.webp 720w, assets/img/x/workshop-sample-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1701" alt="Cut edge showing white and dark film layers above a sand-covered face" loading="lazy"><img class="alt" src="assets/img/x/workshop-sample-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>April 2023</span></p>
+      <h2><a href="experiments/workshop-sample.html">Three-film sample</a></h2>
+      <p>Three kinds of plastic film in one piece, cut to show the edge.</p>
+    </li>
+    <li class="exp" data-type="joint">
+      <div class="photo"><img src="assets/img/x/bamboo-joint-1-720.webp" srcset="assets/img/x/bamboo-joint-1-720.webp 720w, assets/img/x/bamboo-joint-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1707" alt="Three bamboo poles meeting in a sandy, fused joint" loading="lazy"><img class="alt" src="assets/img/x/bamboo-joint-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>April 2022</span></p>
+      <h2><a href="experiments/bamboo-joint.html">Bamboo joint</a></h2>
+      <p>Three poles held together by film and hot sand. No screws, no glue.</p>
+    </li>
+    <li class="exp" data-type="ring">
+      <div class="photo"><img src="assets/img/x/volcanic-band-1-720.webp" srcset="assets/img/x/volcanic-band-1-720.webp 720w, assets/img/x/volcanic-band-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1706" alt="A small band of black and white fused film held between fingers" loading="lazy"><img class="alt" src="assets/img/x/volcanic-band-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>January 2022</span></p>
+      <h2><a href="experiments/volcanic-band.html">Volcanic sand band</a></h2>
+      <p>Black volcanic sand, a kitchen stove and a cardboard tube.</p>
+    </li>
+    <li class="exp" data-type="ring" data-wrong>
+      <div class="photo"><img src="assets/img/x/ring-1-720.webp" srcset="assets/img/x/ring-1-720.webp 720w, assets/img/x/ring-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1404" alt="Finished sand-covered ring on concrete" loading="lazy"><img class="alt" src="assets/img/x/ring-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>December 2021</span><span class="wrong">Sand did not reach underneath</span></p>
+      <h2><a href="experiments/ring.html">The ring</a></h2>
+      <p>The best documented piece, weighed at every stage.</p>
+    </li>
+    <li class="exp" data-type="container">
+      <div class="photo"><img src="assets/img/x/newspaper-bottle-1-720.webp" srcset="assets/img/x/newspaper-bottle-1-720.webp 720w, assets/img/x/newspaper-bottle-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1707" alt="A bottle coated in bright blue bag film dusted with sand" loading="lazy"><img class="alt" src="assets/img/x/newspaper-bottle-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>April 2021</span></p>
+      <h2><a href="experiments/newspaper-bottle.html">Newspaper-bag bottle</a></h2>
+      <p>A tequila bottle wrapped in 21 layers of New York Times delivery bags.</p>
+    </li>
+    <li class="exp" data-type="sample">
+      <div class="photo"><img src="assets/img/x/weighed-bundle-1-720.webp" srcset="assets/img/x/weighed-bundle-1-720.webp 720w, assets/img/x/weighed-bundle-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="960" alt="Two cut halves showing white film around a brown cardboard core" loading="lazy"><img class="alt" src="assets/img/x/weighed-bundle-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>March 2021</span></p>
+      <h2><a href="experiments/weighed-bundle.html">Bundle, weighed and cut</a></h2>
+      <p>Ground down, wrapped again, fused and sliced to see the core.</p>
+    </li>
+    <li class="exp" data-type="sample">
+      <div class="photo"><img src="assets/img/x/hand-tile-1-720.webp" srcset="assets/img/x/hand-tile-1-720.webp 720w, assets/img/x/hand-tile-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1706" alt="Two hands holding a rough sandy tile with a string loop" loading="lazy"><img class="alt" src="assets/img/x/hand-tile-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>March 2021</span></p>
+      <h2><a href="experiments/hand-tile.html">Hand-sized tile</a></h2>
+      <p>A flat, even tile with a loop of string through it.</p>
+    </li>
+    <li class="exp" data-type="sample">
+      <div class="photo"><img src="assets/img/x/ground-back-1-720.webp" srcset="assets/img/x/ground-back-1-720.webp 720w, assets/img/x/ground-back-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="960" alt="A rough green and white spindle with its sandy skin ground away" loading="lazy"><img class="alt" src="assets/img/x/ground-back-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>March 2021</span></p>
+      <h2><a href="experiments/ground-back.html">Ground back to the core</a></h2>
+      <p>Ground down to solid plastic, then wrapped again.</p>
+    </li>
+    <li class="exp" data-type="tool">
+      <div class="photo"><img src="assets/img/x/tool-grips-1-720.webp" srcset="assets/img/x/tool-grips-1-720.webp 720w, assets/img/x/tool-grips-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1280" alt="Two saw blades and a rod with grips made from fused shopping bags" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>March 2021</span></p>
+      <h2><a href="experiments/tool-grips.html">Tool grips</a></h2>
+      <p>Shopping bags fused around bare saw blades. The print still shows.</p>
+    </li>
+    <li class="exp" data-type="container" data-wrong>
+      <div class="photo"><img src="assets/img/x/carton-bottle-1-720.webp" srcset="assets/img/x/carton-bottle-1-720.webp 720w, assets/img/x/carton-bottle-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="1706" alt="An orange-capped bottle covered in sand, standing in a round pan" loading="lazy"><img class="alt" src="assets/img/x/carton-bottle-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>March 2021</span><span class="wrong">Sand too hot</span></p>
+      <h2><a href="experiments/carton-bottle.html">Orange juice bottle</a></h2>
+      <p>Wrapped in pallet film. The sand was still too hot.</p>
+    </li>
+    <li class="exp" data-type="sample" data-wrong>
+      <div class="photo"><img src="assets/img/x/overheated-block-1-720.webp" srcset="assets/img/x/overheated-block-1-720.webp 720w, assets/img/x/overheated-block-1-1280.webp 1280w" sizes="(min-width:1100px) 30vw, (min-width:640px) 46vw, 100vw" width="1280" height="960" alt="A block whose surface has pulled into deep sandy ridges" loading="lazy"><img class="alt" src="assets/img/x/overheated-block-2-720.webp" alt="" loading="lazy"></div>
+      <p class="meta"><span class="status status-made">Made</span><span>February 2021</span><span class="wrong">Sand too hot</span></p>
+      <h2><a href="experiments/overheated-block.html">Overheated block</a></h2>
+      <p>The film melted and pulled into ridges.</p>
+    </li>
+  </ul>
+  <p class="wall-empty" hidden>Nothing of this kind has gone wrong yet. <button class="text-button" type="button">Show all pieces</button></p>
+  <div class="exp-end">
+    <p>More pieces join the wall as they are photographed: a repaired hammer head and coffee-cup modules are next.</p>
+    <a class="button button-outline" href="process.html">See how they are made</a>
+  </div>
+  </div>
+  </section>
 
   <a class="next" href="applications.html"><span class="wrap"><span>Next</span><b>Applications</b></span></a>
 </main>
@@ -110,6 +205,7 @@
 
 <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
 
+<script src="assets/js/wall.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/effects.js" defer></script>
 </body>

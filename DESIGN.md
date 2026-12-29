@@ -92,6 +92,9 @@ It ends by changing into the **real photograph** of the finished ring, with a li
 | Experiments | A second real view slides in on hover | Turning a piece over |
 | Sea trial | Water rises over the text as you scroll | Going under |
 | Concept render | Opens through a growing hexagon | Looking out of a pod |
+| Process page | A cross-section is wrapped, buried, fused and cooled as you scroll | Seeing inside the sand |
+| Experiments wall | Pieces slide to new places when filtered | Sorting samples on a table |
+| Before/after slider, deep zoom | The visitor drags and zooms | Handling the piece |
 | Headlines, menu, quote | Letters go from thin to heavy | Loose becomes solid |
 
 Nothing loops or bounces. Scroll effects follow the visitor's own pace. With reduced motion or no JavaScript, every page is complete and still.

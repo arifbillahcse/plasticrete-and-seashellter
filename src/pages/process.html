@@ -2,17 +2,65 @@
 title: Process | Plasticrete
 description: How layers of thin plastic film are wrapped, buried in hot sand and fused into a rigid solid.
 class: inner page-process
-scripts:
+scripts: cutaway
 -->
   <section class="opener" id="top">
     <div class="opener-photo"><img src="assets/img/ring-in-pan-1280.webp" srcset="assets/img/ring-in-pan-720.webp 720w, assets/img/ring-in-pan-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="A film-wrapped ring in a pan, inside a larger pot of sand" fetchpriority="high"></div>
     <div class="opener-text">
       <h1><b style="--w:200">From</b> <b style="--w:260">loose</b> <b style="--w:380">film</b> <b style="--w:560">to</b> <b style="--w:760">solid</b> <b style="--w:900">form.</b></h1>
-      <p class="lead">Four stages, a pot of sand and a lot of patience.</p>
+      <p class="lead">Film, sand, heat and time. Here is what happens where nobody can see it.</p>
+      <p class="actions"><a class="button" href="#inside">Look inside the sand</a></p>
     </div>
     <p class="opener-caption">Wrapped ring, ready for hot sand.</p>
   </section>
 
-  <p class="coming wrap"><span><strong>Page in design.</strong> The full Process page is still being made. Until then, there is a short version on the homepage.</span> <a class="button button-outline" href="index.html#process">Watch it happen</a></p>
+  <section class="cutaway" id="inside" aria-labelledby="inside-title">
+    <h2 class="sr" id="inside-title">Inside the sand</h2>
+    <div class="cutaway-stage">
+      <div class="cutaway-view" aria-hidden="true"><canvas></canvas>
+        <ul class="cutaway-tags"><li>Sand skin</li><li>Fused film</li><li>Cardboard form</li></ul>
+        <p>Cut through one side of the ring. Not to scale.</p>
+      </div>
+      <ol class="cutaway-steps">
+        <li class="is-active" data-at=".22"><h3 style="--w:250">Wrap</h3><p>Film is wound around a cardboard form, each turn overlapping the last. There is still air between the layers.</p></li>
+        <li data-at=".46"><h3 style="--w:420">Bury</h3><p>Hot sand is poured in until the piece is covered on every side. The grains press the loose layers together.</p></li>
+        <li data-at=".72"><h3 style="--w:640">Fuse</h3><p>Heat travels from the sand inward. Layer by layer the film softens, the air closes up and the layers become one.</p></li>
+        <li data-at="1"><h3 style="--w:900">Cool</h3><p>Everything is left alone until it is cool. The loose sand falls away. The grains touching the film stay for good.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap heat" aria-labelledby="heat-title">
+    <div class="section-head"><h2 id="heat-title">Heat is the hard part.</h2><p>Too much and the film turns liquid. Too little and the layers stay loose. Most early pieces got it wrong.</p></div>
+    <div class="heat-row">
+      <a href="experiments/overheated-block.html"><img src="assets/img/x/overheated-block-1-1280.webp" width="1280" height="960" alt="Block with deep melted ridges" loading="lazy"><b>Too hot</b><span>The film melts, shrinks and pulls the sand into ridges.</span></a>
+      <a href="experiments/hand-tile.html"><img src="assets/img/x/hand-tile-1-1280.webp" width="1280" height="1706" alt="Even, sand-covered tile held in two hands" loading="lazy"><b>Even</b><span>Layers fused, flat faces and sand right across.</span></a>
+      <a href="experiments/ring.html"><img src="assets/img/x/ring-7-1280.webp" width="1280" height="1306" alt="Ring with shiny patches of bare film" loading="lazy"><b>Not reached</b><span>Where hot sand can’t flow, the film stays shiny and loose.</span></a>
+    </div>
+  </section>
+
+  {{weight}}
+
+  <section class="wrap recipe" aria-labelledby="recipe-title">
+    <div class="section-head"><h2 id="recipe-title">Four things to change.</h2><p>Every experiment is a new mix of these. All of them have been tried.</p></div>
+    <dl>
+      <div><dt>Film</dt><dd><a href="experiments/ring.html">Pallet wrap</a> <a href="experiments/tool-grips.html">Shopping bags</a> <a href="experiments/newspaper-bottle.html">Newspaper bags</a> <a href="experiments/silo-cover.html">Silo cover</a> <a href="experiments/workshop-sample.html">Three films at once</a></dd></div>
+      <div><dt>Form</dt><dd><a href="experiments/ring.html">Cardboard</a> <a href="experiments/newspaper-bottle.html">A bottle</a> <a href="experiments/bamboo-joint.html">Bamboo</a> <a href="experiments/tool-grips.html">Saw blades</a> <a href="experiments/silo-cover.html">Nothing at all</a></dd></div>
+      <div><dt>Sand</dt><dd><a href="experiments/ring.html">Fine sand</a> <a href="experiments/overheated-block.html">Sand with small stones</a> <a href="experiments/volcanic-band.html">Black volcanic sand</a></dd></div>
+      <div><dt>Heat</dt><dd><a href="experiments/ring.html">Propane grill</a> <a href="experiments/volcanic-band.html">Kitchen stove</a> <a href="https://plasticrete.wordpress.com/2021/05/04/hot-sand-on-tap/">Electric bands with a controller</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="hazard" aria-labelledby="hazard-title">
+    <div class="wrap">
+      <h2 id="hazard-title">Please don’t try this from a web page.</h2>
+      <ul>
+        <li><b>Burns</b> Sand at 180°C looks exactly like cold sand, and it stays hot for a long time.</li>
+        <li><b>Fumes</b> Heating plastic can release harmful fumes, more so when it gets too hot.</li>
+        <li><b>Wrong plastic</b> Some plastics must never be heated. PVC gives off toxic, corrosive gas.</li>
+      </ul>
+      <p>This page explains an experiment. It is not a set of instructions, and the material has no safety certification.</p>
+    </div>
+  </section>
 
   <a class="next" href="experiments.html"><span class="wrap"><span>Next</span><b>Experiments</b></span></a>

@@ -2,17 +2,29 @@
 title: Experiments | Plasticrete
 description: Handmade Plasticrete samples and prototypes, including the ones that did not go to plan.
 class: inner page-experiments
-scripts:
+scripts: wall
 -->
   <section class="opener" id="top">
-    <div class="opener-photo"><img src="assets/img/silage-section-1280.webp" srcset="assets/img/silage-section-720.webp 720w, assets/img/silage-section-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="Cut section showing many folded black and white film layers fused together" fetchpriority="high"></div>
+    <div class="opener-photo"><img src="assets/img/silage-section-1280.webp" srcset="assets/img/silage-section-720.webp 720w, assets/img/silage-section-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="Cut section showing many folded film layers fused together" fetchpriority="high"></div>
     <div class="opener-text">
       <h1><b style="--w:250">Wrapped.</b> <b style="--w:500">Heated.</b> <b style="--w:900">Cut open.</b></h1>
-      <p class="lead">Every piece made by hand, with what worked and what didn’t.</p>
+      <p class="lead">Twelve pieces made by hand, with what worked and what didn’t.</p>
+      <p class="actions"><a class="button" href="#wall">See the pieces</a></p>
     </div>
     <p class="opener-caption">Farm film, wrapped around itself 36 times and fused. February 2025.</p>
   </section>
 
-  <p class="coming wrap"><span><strong>Page in design.</strong> The full Experiments page is still being made. Until then, there is a short version on the homepage.</span> <a class="button button-outline" href="index.html#experiments">See five pieces</a></p>
+  <section class="wall-section" id="wall" aria-label="All pieces">
+  {{filters}}
+  <div class="wrap">
+  <p class="sr" role="status" id="wall-status"></p>
+  {{wall}}
+  <p class="wall-empty" hidden>Nothing of this kind has gone wrong yet. <button class="text-button" type="button">Show all pieces</button></p>
+  <div class="exp-end">
+    <p>More pieces join the wall as they are photographed: a repaired hammer head and coffee-cup modules are next.</p>
+    <a class="button button-outline" href="process.html">See how they are made</a>
+  </div>
+  </div>
+  </section>
 
   <a class="next" href="applications.html"><span class="wrap"><span>Next</span><b>Applications</b></span></a>
