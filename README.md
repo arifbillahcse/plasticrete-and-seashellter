@@ -22,12 +22,17 @@ Opening `index.html` directly also works, but browsers then block the moving-wat
 | `concept-*.html` | The other seven concepts, all on one shared layout |
 | `gallery.html` | Every picture in a honeycomb wall, or in full |
 | `marine-integration.html` | Marine: a 3D dive from the surface to the seabed |
+| `research.html` | Research and Development: test pod to scale, timeline, making process, what has been tested |
+| `journal.html`, `journal/` | Journal front page with search, and 13 articles on one layout |
+| `stories.html`, `stories/` | Pete's fiction, kept apart from the journal: 7 stories on one layout |
 | `css/style.css` | Colours, type, shared pieces and the homepage |
 | `css/pages.css` | Shared pieces for inner pages, then one block per page |
 | `js/main.js` | Every page: header, menu, image reveals |
 | `js/home.js`, `js/water.js`, `js/assembly.js` | Homepage only |
 | `js/journey.js`, `js/explorer.js`, `js/dive.js` | One each for Vision, Modules and Marine |
 | `js/concepts.js`, `js/ring.js`, `js/gallery.js` | One each for Concepts, The Ring and Gallery |
+| `js/research.js`, `js/journal.js`, `js/stories.js`, `js/article.js` | One each for Research, Journal, Stories and the reading pages |
+| `js/journal-index.js` | Article text for the journal search. Laravel will replace it with a database search |
 | `js/viewer.js` | Full-screen picture viewer |
 | `js/pod-kit.js` | The pod, plants, sea and light shared by all 3D scenes |
 | `js/vendor/three.min.js` | The parts of Three.js 0.180 (MIT) that the 3D scenes use |
