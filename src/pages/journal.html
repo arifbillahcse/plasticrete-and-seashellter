@@ -1,18 +1,30 @@
 <!--
 title: Journal | Plasticrete
-description: Experiments, observations and ideas from the Plasticrete workshop.
+description: Experiments, mistakes and ideas from the Plasticrete workshop, from 2021 to today.
 class: inner page-journal
-scripts:
+scripts: journal
 -->
   <section class="opener" id="top">
     <div class="opener-photo"><img src="assets/img/wrapped-bottle-1280.webp" srcset="assets/img/wrapped-bottle-720.webp 720w, assets/img/wrapped-bottle-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="A bottle coated in bright blue bag film dusted with sand" fetchpriority="high"></div>
     <div class="opener-text">
       <h1><b style="--w:250">Notes</b> <b style="--w:420">from</b> <b style="--w:620">the</b> <b style="--w:900">workshop.</b></h1>
-      <p class="lead">What was tried, what it weighed and what to change next time.</p>
+      <p class="lead">What was tried, what went wrong and what came next. January 2021 to today.</p>
     </div>
     <p class="opener-caption">Bottle wrapped in newspaper delivery bags. April 2021.</p>
   </section>
 
-  <p class="coming wrap"><span><strong>Page in design.</strong> The full Journal page is still being made. Until then, there is a short version on the homepage.</span> <a class="button button-outline" href="index.html#journal">See recent notes</a></p>
+  <section class="log" id="notes" aria-label="All notes">
+    <div class="wrap log-search">
+      <label for="log-q">Search the journal</label>
+      <input id="log-q" type="search" placeholder="bamboo, too hot, ring" autocomplete="off" enterkeyhint="search">
+    </div>
+  {{topics}}
+    <p class="sr" role="status" id="log-status"></p>
+    <div class="wrap log-grid">
+  {{core}}
+  {{log}}
+    <div class="log-empty" hidden><p>Nothing found.</p><p>Try one word, such as “sand” or “workshop”.</p><button class="button button-outline" type="button">Show all notes</button></div>
+    </div>
+  </section>
 
   <a class="next" href="about.html"><span class="wrap"><span>Next</span><b>About</b></span></a>

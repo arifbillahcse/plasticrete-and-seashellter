@@ -7,6 +7,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const [head, header, footer] = ['head', 'header', 'footer'].map(p => read(`partials/${p}.html`));
 const experiments = require('./src/data/experiments.js'), sizes = JSON.parse(read('data/images.json'));
 const applications = require('./src/data/applications.js'), appSizes = JSON.parse(read('data/app-images.json'));
+const { topics, entries } = require('./src/data/journal.js'), articles = require('./src/data/articles.js');
 
 const types = { sample: 'Samples', joint: 'Joints', ring: 'Rings', container: 'Containers', tool: 'Tools' };
 const img = (e, n, at, eager) => {
@@ -20,10 +21,41 @@ const states = { made: 'Made', trial: 'In trial', concept: 'Concept' };
 const state = a => `<p class="meta"><span class="status status-${a.status}">${states[a.status]}</span> ${a.note}</p>`;
 const appImg = (name, alt, at, eager) => {
   const own = !name.startsWith('x/'), [w, h] = own ? appSizes[name] : sizes[name.slice(2)], f = `assets/img/${own ? 'a/' : ''}${name}`, big = own ? 1600 : 1280;
-  return `<img src="${f}-720.webp" srcset="${f}-720.webp 720w, ${f}-${big}.webp ${Math.min(w, big)}w" sizes="${at}" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  const set = w > 720 ? ` srcset="${f}-720.webp 720w, ${f}-${big}.webp ${Math.min(w, big)}w" sizes="${at}"` : '';
+  return `<img src="${f}-720.webp"${set} width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 };
 
+const months = 'January February March April May June July August September October November December'.split(' ');
+const day = d => { const [y, m, n] = d.split('-'); return `${+n} ${months[m - 1]} ${y}`; };
+const years = [...new Set(entries.map(e => e.date.slice(0, 4)))], weight = y => 200 + (y - years.at(-1)) * 140;
+const outside = e => e.to.startsWith('http');
+const kind = e => outside(e) ? (e.to.includes('canvasrebel') ? 'Read on CanvasRebel' : 'Original post') : e.to.startsWith('journal/') ? 'Article' : e.to.startsWith('experiments/') ? 'See the piece' : 'See the application';
+
 const render = {
+  topics: () => `<form class="filters log-filters" aria-label="Filter the journal">
+    <fieldset><legend class="sr">Topic</legend>
+      <label><input type="radio" name="topic" value="all" checked>${count('All', entries.length)}</label>
+${Object.entries(topics).map(([k, v]) => `      <label class="topic-${k}"><input type="radio" name="topic" value="${k}">${count(v, entries.filter(e => e.topic === k).length)}</label>`).join('\n')}
+    </fieldset>
+    <label><input type="checkbox" name="first"><span>Oldest first</span></label>
+  </form>`,
+  core: () => `<nav class="core" aria-label="Years">
+${years.map(y => `      <div style="--k:${entries.filter(e => e.date.startsWith(y)).length}"><a href="#y${y}">${y}</a><p aria-hidden="true">${entries.map((e, i) => e.date.startsWith(y) ? `<i class="topic-${e.topic}" data-for="${i}"></i>` : '').join('')}</p></div>`).join('\n')}
+    </nav>`,
+  log: () => `<div class="log-years">
+${years.map(y => `      <section id="y${y}" aria-labelledby="h${y}">
+        <h2 id="h${y}" style="--w:${weight(y)}">${y}</h2>
+        <ol>
+${entries.map((e, i) => !e.date.startsWith(y) ? '' : `          <li class="note${e.to.startsWith('journal/') ? ' note-long' : ''}" id="n${i}" data-topic="${e.topic}" data-words="${esc(`${topics[e.topic]} ${day(e.date)} ${e.words}`.toLowerCase())}">
+            <div class="photo">${appImg(e.image, '', '(min-width:900px) 44vw, 100vw')}</div>
+            <p class="meta"><span class="topic topic-${e.topic}">${topics[e.topic]}</span><time datetime="${e.date}">${day(e.date)}</time>${e.wrong ? `<span class="wrong">${e.wrong}</span>` : ''}</p>
+            <h3><a href="${e.to}">${e.title}</a></h3>
+            <p class="note-line">${e.line}</p>
+            <p class="note-go" aria-hidden="true">${kind(e)}</p>
+          </li>
+`).join('')}        </ol>
+      </section>`).join('\n')}
+    </div>`,
   uses: () => Object.keys(states).map(s => `<div class="use-group">
       <h3 class="status status-${s}">${states[s]}</h3>
       <ul class="journal-list">
@@ -147,6 +179,55 @@ ${a.pieces.map(s => { const e = experiments.find(x => x.slug === s); return `   
 `;
 }
 
+const pic = ([n, alt, c], at, eager) => `<figure><div class="photo">${appImg(n, alt, at, eager)}</div><figcaption>${c}</figcaption></figure>`;
+const blocks = {
+  p: t => `<p>${t}</p>`, h: t => `<h2>${t}</h2>`, q: t => `<blockquote><p>“${t}”</p></blockquote>`,
+  safe: t => `<p class="read-safe"><strong>Do not copy this at home.</strong> ${t}</p>`,
+  img: (...a) => pic(a, '(min-width:900px) 58vw, 100vw'),
+  pair: (...a) => `<div class="read-pair">${a.map(x => pic(x, '(min-width:900px) 29vw, 50vw')).join('')}</div>`
+};
+function related(to) {
+  const slug = path.basename(to, '.html'), card = (image, meta, title) => `<li class="exp"><div class="photo">${image}</div>${meta}<h3><a href="${to}">${title}</a></h3></li>`, at = '(min-width:900px) 40vw, 100vw';
+  if (to.startsWith('experiments/')) { const e = experiments.find(x => x.slug === slug); return card(img(e, 1, at), result(e), e.title); }
+  if (to.startsWith('applications/')) { const a = applications.find(x => x.slug === slug); return card(a.drawing ? read('partials/pod.html').trim() : appImg(a.image, '', at), state(a), a.title); }
+  if (to.startsWith('journal/')) { const e = entries.find(x => x.to === to); return card(appImg(e.image, '', at), `<p class="meta"><span>Article</span><span>${day(e.date)}</span></p>`, e.title); }
+  return card(appImg('x/ring-5', '', at), '<p class="meta"><span>Process</span></p>', 'Film, sand, heat: how it works');
+}
+function article(slug) {
+  const a = articles[slug], list = entries.filter(e => e.to.startsWith('journal/')), i = list.findIndex(e => e.to === `journal/${slug}.html`), e = list[i], next = list[(i + 1) % list.length];
+  const minutes = Math.max(1, Math.ceil(a.body.flat(3).join(' ').split(/\s+/).length / 200));
+  return `  <div class="read-bar" aria-hidden="true"></div>
+  <article>
+  <header class="read-head wrap" id="top">
+    <p class="crumb"><a href="journal.html">All notes</a></p>
+    <h1>${e.title}</h1>
+    <p class="lead">${e.line}</p>
+    <p class="meta">${a.status ? `<span class="status status-${a.status}">${states[a.status]}</span>` : ''}<a href="journal.html#${e.topic}">${topics[e.topic]}</a><time datetime="${e.date}">${day(e.date)}</time><span>${minutes} min read</span></p>
+  </header>
+  <figure class="read-hero"><div>${appImg(a.hero[0], a.hero[1], '100vw', true)}</div><figcaption class="wrap">${a.hero[2]}</figcaption></figure>
+
+  <div class="wrap read">
+    <dl class="facts">
+${a.facts.map(([k, v]) => `      <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
+    </dl>
+    <div class="read-text">
+${a.body.map(([t, ...x]) => `      ${blocks[t](...x)}`).join('\n')}
+      <p class="read-source">Written from Pete’s posts. Words in quotation marks are his. ${a.source.map(([u, t]) => `<a href="${u}">${t}</a>`).join(', ')}.</p>
+    </div>
+  </div>
+
+  <section class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep looking</h2>
+    <ul>
+${a.more.map(t => `      ${related(t)}`).join('\n')}
+    </ul>
+  </section>
+  </article>
+
+  <a class="next next-piece" href="${next.to}"><span class="wrap"><span>Next article</span><b>${next.title}</b></span></a>
+`;
+}
+
 function write(file, m, body) {
   const deep = file.includes('/'), section = deep ? `${path.dirname(file)}.html` : file;
   const fill = t => t.replace(/{{(\w+)}}/g, (_, k) => esc(m[k]));
@@ -168,3 +249,5 @@ for (const file of fs.readdirSync(path.join(__dirname, 'src/pages')).filter(f =>
 }
 applications.forEach((a, i) => write(`applications/${a.slug}.html`, { title: `${a.title} | Plasticrete`, description: a.line, class: 'use', scripts: a.rings ? 'points rings' : 'points' }, application(a, i)));
 experiments.forEach((e, i) => write(`experiments/${e.slug}.html`, { title: `${e.title} | Plasticrete`, description: e.line, class: 'piece', scripts: 'specimen' }, detail(e, i)));
+
+for (const slug of Object.keys(articles)) { const e = entries.find(x => x.to === `journal/${slug}.html`); write(e.to, { title: `${e.title} | Plasticrete`, description: e.line, class: 'reading' }, article(slug)); }
