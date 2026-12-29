@@ -28,7 +28,8 @@
   <nav id="menu" aria-label="Main">
     <a href="vision.html">Vision</a>
     <a href="modular-architecture.html">Modules</a>
-    <a href="#concepts">Concepts</a>
+    <a href="concepts.html">Concepts</a>
+    <a href="gallery.html">Gallery</a>
     <a href="marine-integration.html">Marine</a>
     <a href="#research">Research</a>
     <a href="#about">About</a>
@@ -135,7 +136,7 @@
   <section class="concepts" id="concepts">
     <header>
       <h2>Exploring New Forms of Floating Architecture.</h2>
-      <p class="lead">Different answers to the same question, drawn over several years. None has been built.</p>
+      <div><p class="lead">Different answers to the same question, drawn over several years. None has been built.</p><a class="link" href="concepts.html">See all eight concepts</a></div>
     </header>
     <div class="concept-grid">
       <button class="concept c1" type="button" data-concept="0"><span class="frame reveal"><img src="images/ring.webp" width="1571" height="775" loading="lazy" alt="Render of long hexagonal pods arranged in a ring on the sea"></span><span class="concept-title">The Ring</span><span class="concept-meta">Ring-shaped structures</span></button>
@@ -241,16 +242,16 @@
 <footer class="site-footer" data-dark>
   <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Seashellter</a>
   <p>A conceptual and experimental project by Pete Abrams. Renders show ideas, not finished structures.</p>
-  <nav aria-label="Footer"><a href="vision.html">Vision</a><a href="modular-architecture.html">Modules</a><a href="#concepts">Concepts</a><a href="marine-integration.html">Marine</a><a href="#research">Research</a><a href="https://plasticrete.org/">Plasticrete</a></nav>
+  <nav aria-label="Footer"><a href="vision.html">Vision</a><a href="modular-architecture.html">Modules</a><a href="concepts.html">Concepts</a><a href="gallery.html">Gallery</a><a href="marine-integration.html">Marine</a><a href="#research">Research</a><a href="https://plasticrete.org/">Plasticrete</a></nav>
 </footer>
 
-<!-- Concept viewer -->
+<!-- Picture viewer -->
 <dialog class="viewer" aria-labelledby="viewer-title">
   <button class="viewer-close" type="button">Close</button>
-  <div class="viewer-image"><img alt=""></div>
+  <div class="viewer-image"><img alt="" draggable="false"></div>
   <div class="viewer-text">
     <div><h2 id="viewer-title"></h2><p class="viewer-category"></p></div>
-    <p class="viewer-description"></p>
+    <div><p class="viewer-description"></p><a class="link viewer-link" hidden></a></div>
     <p class="status"><svg aria-hidden="true"><use href="#hex"/></svg><span></span></p>
     <div class="viewer-nav"><button type="button" data-step="-1">Previous</button><span aria-live="polite"></span><button type="button" data-step="1">Next</button></div>
   </div>
@@ -260,6 +261,7 @@
 <script src="js/pod-kit.js" defer></script>
 <script src="js/assembly.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/viewer.js" defer></script>
 <script src="js/home.js" defer></script>
 </body>
 </html>
