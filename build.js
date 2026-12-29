@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Joins src/partials and src/pages into finished pages. Run: node design/build.js
+// Joins src/partials and src/pages into finished pages. Run: node build.js
 // Each partial becomes one Blade component in the Laravel version.
 const fs = require('fs'), path = require('path');
 const read = f => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8');

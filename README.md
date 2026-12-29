@@ -6,24 +6,24 @@ Website for Plasticrete, Pete Abrams' experimental process for fusing thin plast
 
 ## View the homepage
 
-Open `design/index.html` in a modern browser. No server is needed.
+Open `index.html` in a modern browser. No server is needed.
 
-The finished pages in `design/` are generated. To change them, edit `design/src/` and run:
+The finished pages in the repository root are generated. To change them, edit `src/` and run:
 
 ```bash
-node design/build.js
+node build.js
 ```
 
 | Path | Contents |
 |---|---|
 | `DESIGN.md` | Design decisions: color, type, layout, animation, wording rules |
-| `design/src/partials/` | Shared head, header with menu, and footer |
-| `design/src/pages/` | Content of each page |
-| `design/build.js` | Joins partials and pages into `design/*.html` (Node, no packages) |
-| `design/assets/css/style.css` | All styles |
-| `design/assets/js/ring.js` | Film-to-solid ring animation (WebGL2, no library) |
-| `design/assets/js/effects.js` | Page transitions and scroll-linked section effects |
-| `design/assets/js/main.js` | Menu, photo reveals, preview contact form |
+| `src/partials/` | Shared head, header with menu, and footer |
+| `src/pages/` | Content of each page |
+| `build.js` | Joins partials and pages into `*.html` (Node, no packages) |
+| `assets/css/style.css` | All styles |
+| `assets/js/ring.js` | Film-to-solid ring animation (WebGL2, no library) |
+| `assets/js/effects.js` | Page transitions and scroll-linked section effects |
+| `assets/js/main.js` | Menu, photo reveals, preview contact form |
 
 ## Design phases
 
@@ -40,4 +40,4 @@ node design/build.js
 - Photographs and renders come from Pete Abrams' public blogs. Confirm permission, and credit for the renders, before launch.
 - Photographs still needed: repaired hammer head, coffee-cup modules, harbor test pod, portrait of Pete.
 
-Fonts: Archivo and Source Serif 4, both under the SIL Open Font License (see `design/assets/fonts`).
+Fonts: Archivo and Source Serif 4, both under the SIL Open Font License (see `assets/fonts`).

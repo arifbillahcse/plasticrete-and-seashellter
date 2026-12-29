@@ -1,6 +1,6 @@
 # Plasticrete: design direction
 
-Status: approved for the homepage preview (`design/index.html`). Applies to the static HTML/CSS/JS preview, and later to the Laravel version.
+Status: approved for the homepage preview (`index.html`). Applies to the static HTML/CSS/JS preview, and later to the Laravel version.
 
 ## 1. The idea
 
@@ -21,7 +21,7 @@ Taken from the project's own photographs: fused sand surfaces, workshop concrete
 | Paper | `#F6F3EC` | Main background |
 | Sand | `#E6DBC8` | Alternate sections, image placeholders |
 | Fused sand | `#C9AE88` | Large shapes, sand in the animation. Never text on a light background |
-| Charcoal | `#23211E` | Main text, dark sections, footer |
+| Charcoal | `#23211E` | Main text, footer |
 | Stone | `#6A6358` | Captions and secondary text, on Paper only |
 | Film blue | `#1F5FA8` | Links, buttons, focus outline. The only action color |
 | Moss | `#4C6444` | "Tested" status only |
@@ -120,7 +120,7 @@ Making an object is not the same as testing it, so the two are kept apart. The s
 | 5 | **What it could become** | Applications as large images, each with a status label |
 | 6 | **Journal** | Three latest posts as a simple text list with dates |
 | 7 | **Pete and Seashellter** | Short personal introduction; slim strip linking to the sister project |
-| 8 | **Contact** | Dark closing section with the form |
+| 8 | **Contact** | Sand-colored closing section with the form |
 
 ### Draft wording
 

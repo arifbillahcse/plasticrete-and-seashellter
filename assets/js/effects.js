@@ -56,7 +56,8 @@
     if (item.words.length) {
       item.words.forEach(function (w, i) {
         var q = ease(clamp(p * 1.9 - .25 - i / item.words.length * .8));
-        w.style.setProperty('--w', Math.round(420 + q * 430));
+        w.classList.toggle('is-solid', q > .5);
+        w.style.setProperty('--w', Math.round(700 + q * 150));
       });
       return;
     }
