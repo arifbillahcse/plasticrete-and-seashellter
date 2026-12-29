@@ -6,6 +6,7 @@ const read = f => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const [head, header, footer] = ['head', 'header', 'footer'].map(p => read(`partials/${p}.html`));
 const experiments = require('./src/data/experiments.js'), sizes = JSON.parse(read('data/images.json'));
+const applications = require('./src/data/applications.js'), appSizes = JSON.parse(read('data/app-images.json'));
 
 const types = { sample: 'Samples', joint: 'Joints', ring: 'Rings', container: 'Containers', tool: 'Tools' };
 const img = (e, n, at, eager) => {
@@ -15,7 +16,20 @@ const img = (e, n, at, eager) => {
 const result = e => `<p class="meta"><span class="status status-made">Made</span><span>${e.date}</span>${e.wrong ? `<span class="wrong">${e.wrong}</span>` : ''}</p>`;
 const count = (label, n) => `<span>${label} <small>${n}</small></span>`;
 
+const states = { made: 'Made', trial: 'In trial', concept: 'Concept' };
+const state = a => `<p class="meta"><span class="status status-${a.status}">${states[a.status]}</span> ${a.note}</p>`;
+const appImg = (name, alt, at, eager) => {
+  const own = !name.startsWith('x/'), [w, h] = own ? appSizes[name] : sizes[name.slice(2)], f = `assets/img/${own ? 'a/' : ''}${name}`, big = own ? 1600 : 1280;
+  return `<img src="${f}-720.webp" srcset="${f}-720.webp 720w, ${f}-${big}.webp ${Math.min(w, big)}w" sizes="${at}" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+};
+
 const render = {
+  uses: () => Object.keys(states).map(s => `<div class="use-group">
+      <h3 class="status status-${s}">${states[s]}</h3>
+      <ul class="journal-list">
+${applications.filter(a => a.status === s).map(a => `        <li><a href="applications/${a.slug}.html"><b>${a.title}</b><span>${a.line}</span>${a.drawing ? '' : `<img class="row-photo" src="assets/img/${a.image.startsWith('x/') ? '' : 'a/'}${a.image}-720.webp" alt="" loading="lazy">`}</a></li>`).join('\n')}
+      </ul>
+    </div>`).join('\n    '),
   filters: () => `<form class="filters" aria-label="Filter experiments">
     <fieldset><legend class="sr">Type of piece</legend>
       <label><input type="radio" name="type" value="all" checked>${count('All', experiments.length)}</label>
@@ -78,8 +92,63 @@ ${e.captions.slice(1).map((c, n) => `      <li><figure><div class="photo">${img(
 `;
 }
 
+function application(a, i) {
+  const next = applications[(i + 1) % applications.length], list = x => x.map(t => `        <li>${t}</li>`).join('\n');
+  const [w, h] = a.drawing ? [800, 600] : a.image.startsWith('x/') ? sizes[a.image.slice(2)] : appSizes[a.image];
+  const wide = w / h > 1.6;
+  return `  <article>
+  <header class="use-head wrap" id="top">
+    <p class="crumb"><a href="applications.html">All applications</a></p>
+    <h1>${a.title}</h1>
+    <div><p class="lead">${a.line}</p>${state(a)}</div>
+  </header>
+
+  <section class="explore${wide ? ' explore-wide' : ''}" style="--ratio:${(w / h).toFixed(3)}" aria-label="Look at the details">
+    <div class="explore-view"><div class="explore-move">
+      ${a.drawing ? `<div role="img" aria-label="${esc(a.alt)}">${read('partials/pod.html').trim()}</div>` : appImg(a.image, a.alt, wide ? '100vw' : '(min-width:900px) 58vw, 100vw', true)}
+${a.points.map(([x, y, t], n) => `      <a class="point" href="#point-${n + 1}" style="--x:${x}%;--y:${y}%" aria-label="${n + 1}: ${esc(t)}"><span>${n + 1}</span></a>`).join('\n')}
+    </div></div>
+    <ol class="explore-list">
+${a.points.map(([, , t, d], n) => `      <li id="point-${n + 1}"><h2>${t}</h2><p>${d}</p></li>`).join('\n')}
+    </ol>
+  </section>
+
+  <div class="wrap use-story">
+${a.story.map(p => `    <p>${p}</p>`).join('\n')}
+    <p><a class="text-link" href="${a.source[0]}">${a.source[1]}</a></p>
+  </div>
+${a.rings ? `\n${read('partials/rings.html')}` : ''}
+  <section class="known" aria-label="What is known and what is open">
+    <div class="wrap">
+      <div><h2>Known</h2><ul>
+${list(a.known)}
+      </ul></div>
+      <div class="still-open"><h2>Still open</h2><ul>
+${list(a.open)}
+      </ul></div>
+    </div>
+  </section>
+${a.shots.length ? `
+  <section class="wrap sequence" aria-label="More pictures">
+    <ol class="shots shots-${a.shots.length}">
+${a.shots.map(([n, alt, c]) => `      <li><figure><div class="photo">${appImg(n, alt, '(min-width:900px) 46vw, 100vw')}</div><figcaption>${c}</figcaption></figure></li>`).join('\n')}
+    </ol>
+  </section>
+` : ''}${a.waiting ? `\n  <p class="wrap waiting-photo">${a.waiting}</p>\n` : ''}
+  <section class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title">The real pieces behind it</h2>
+    <ul>
+${a.pieces.map(s => { const e = experiments.find(x => x.slug === s); return `      <li class="exp"><div class="photo">${img(e, 1, '(min-width:900px) 30vw, 100vw')}</div>${result(e)}<h3><a href="experiments/${e.slug}.html">${e.title}</a></h3></li>`; }).join('\n')}
+    </ul>
+  </section>
+  </article>
+
+  <a class="next next-piece" href="applications/${next.slug}.html"><span class="wrap"><span>Next application</span><b>${next.title}</b></span></a>
+`;
+}
+
 function write(file, m, body) {
-  const deep = file.includes('/'), section = deep ? 'experiments.html' : file;
+  const deep = file.includes('/'), section = deep ? `${path.dirname(file)}.html` : file;
   const fill = t => t.replace(/{{(\w+)}}/g, (_, k) => esc(m[k]));
   const current = header.replace(/(<nav[\s\S]*?<\/nav>)/g, n => n.replace(`href="${section}"`, `href="${section}" aria-current="${deep ? 'true' : 'page'}"`));
   const scripts = [...(m.scripts || '').split(' ').filter(Boolean), 'main', 'effects'];
@@ -97,4 +166,5 @@ for (const file of fs.readdirSync(path.join(__dirname, 'src/pages')).filter(f =>
   const m = Object.fromEntries(meta.split('\n').map(l => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()]));
   write(file, m, body.replace(/^ *{{(\w+)}}\n/gm, (_, k) => `  ${(render[k] ? render[k]() : read(`partials/${k}.html`)).trim()}\n`));
 }
+applications.forEach((a, i) => write(`applications/${a.slug}.html`, { title: `${a.title} | Plasticrete`, description: a.line, class: 'use', scripts: a.rings ? 'points rings' : 'points' }, application(a, i)));
 experiments.forEach((e, i) => write(`experiments/${e.slug}.html`, { title: `${e.title} | Plasticrete`, description: e.line, class: 'piece', scripts: 'specimen' }, detail(e, i)));

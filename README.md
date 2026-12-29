@@ -21,6 +21,8 @@ node build.js
 | `src/pages/` | Content of each page |
 | `src/data/experiments.js` | The 12 experiments: facts, story, captions, source post |
 | `experiments/` | One generated page per experiment |
+| `src/data/applications.js` | The 6 applications: status, clickable points, known and open questions |
+| `applications/` | One generated page per application |
 | `build.js` | Joins partials and pages into `*.html` (Node, no packages) |
 | `assets/css/style.css` | All styles |
 | `assets/js/ring.js` | Film-to-solid ring animation (WebGL2, no library) |
@@ -28,13 +30,16 @@ node build.js
 | `assets/js/cutaway.js` | Cross-section drawing on the Process page |
 | `assets/js/wall.js` | Experiment filters |
 | `assets/js/specimen.js` | Before/after slider and deep zoom |
+| `assets/js/journey.js` | Zoom-out from hand to harbor on the Applications page |
+| `assets/js/points.js` | Clickable points on application pictures |
+| `assets/js/rings.js` | Ring-building drawing |
 | `assets/js/main.js` | Menu, photo reveals, preview contact form |
 
 ## Design phases
 
 1. **Foundation and home** (done): shared parts, menu, transitions, footer, homepage, page openings
 2. **The material** (done): Process, Experiments, Experiment detail
-3. **The future:** Applications, Application detail
+3. **The future** (done): Applications, Application detail
 4. **The story:** Journal, Article, About
 5. **Finish:** Contact, Safety and limits, Page not found, full testing
 
