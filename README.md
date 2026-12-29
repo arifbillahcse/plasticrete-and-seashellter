@@ -1,6 +1,6 @@
 # Seashellter
 
-The Seashellter home page: plain HTML, CSS and JavaScript, with no build step. It is a design for review, and will be converted to Laravel Blade once approved.
+The Seashellter website: plain HTML, CSS and JavaScript, with no build step. It is a design for review, and will be converted to Laravel Blade once approved.
 
 ## View it
 From the repository root, run this and open http://localhost:8000:
@@ -14,17 +14,22 @@ Opening `index.html` directly also works, but browsers then block the moving-wat
 ## Files
 | File | Purpose |
 |---|---|
-| `index.html` | All ten homepage sections, in order |
-| `css/style.css` | Colours and type at the top, then one block per section |
-| `js/water.js` | Hero water movement |
-| `js/assembly.js` | 3D pod sequence, driven by scroll |
-| `js/main.js` | Header, image reveals, vision panel, concept viewer, form checks |
-| `js/vendor/three.min.js` | The parts of Three.js 0.180 (MIT) that the sequence uses |
+| `index.html` | Homepage |
+| `vision.html` | The Vision: five renders that open through a hexagon as you scroll |
+| `modular-architecture.html` | Modules: a 3D pod to turn, open and build into a ring |
+| `marine-integration.html` | Marine: a 3D dive from the surface to the seabed |
+| `css/style.css` | Colours, type, shared pieces and the homepage |
+| `css/pages.css` | Shared pieces for inner pages, then one block per page |
+| `js/main.js` | Every page: header, menu, image reveals |
+| `js/home.js`, `js/water.js`, `js/assembly.js` | Homepage only |
+| `js/journey.js`, `js/explorer.js`, `js/dive.js` | One each for Vision, Modules and Marine |
+| `js/pod-kit.js` | The pod, plants, sea and light shared by all 3D scenes |
+| `js/vendor/three.min.js` | The parts of Three.js 0.180 (MIT) that the 3D scenes use |
 | `seashellter/` | Earlier Laravel draft: admin panel, content import and contact form. Its design will be replaced by this one |
 
 ## Notes
-- `index.html` has a `noindex` tag so search engines skip the draft. Remove it at launch.
+- Every page has a `noindex` tag so search engines skip the draft. Remove it at launch.
 - The contact form checks its fields but sends nothing.
 - Renders and photos are from Pete Abrams' public project blogs. Editor marks at the edges were cropped out.
-- The 3D model is illustrative, not an engineering drawing.
+- The 3D models are illustrative, not engineering drawings. The sea life on the Marine page is imagined.
 - With reduced motion switched on, or without WebGL, the page shows pictures and plain text instead of animation.
