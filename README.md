@@ -25,6 +25,8 @@ Opening `index.html` directly also works, but browsers then block the moving-wat
 | `research.html` | Research and Development: test pod to scale, timeline, making process, what has been tested |
 | `journal.html`, `journal/` | Journal front page with search, and 13 articles on one layout |
 | `stories.html`, `stories/` | Pete's fiction, kept apart from the journal: 7 stories on one layout |
+| `about.html`, `contact.html` | Who is behind it, and the contact form |
+| `message-sent.html`, `404.html`, `privacy.html` | Thank-you page, page not found, and a draft privacy page |
 | `css/style.css` | Colours, type, shared pieces and the homepage |
 | `css/pages.css` | Shared pieces for inner pages, then one block per page |
 | `js/main.js` | Every page: header, menu, image reveals |
@@ -32,6 +34,7 @@ Opening `index.html` directly also works, but browsers then block the moving-wat
 | `js/journey.js`, `js/explorer.js`, `js/dive.js` | One each for Vision, Modules and Marine |
 | `js/concepts.js`, `js/ring.js`, `js/gallery.js` | One each for Concepts, The Ring and Gallery |
 | `js/research.js`, `js/journal.js`, `js/stories.js`, `js/article.js` | One each for Research, Journal, Stories and the reading pages |
+| `js/form.js`, `js/about.js`, `js/lost.js` | Contact forms, the sand on About, and the drifting pod on the 404 page |
 | `js/journal-index.js` | Article text for the journal search. Laravel will replace it with a database search |
 | `js/viewer.js` | Full-screen picture viewer |
 | `js/pod-kit.js` | The pod, plants, sea and light shared by all 3D scenes |

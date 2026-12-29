@@ -1,4 +1,4 @@
-/* Homepage only: vision panel, concept viewer and contact form */
+/* Homepage only: vision panel and concept viewer */
 (() => {
   const $ = (selector, from = document) => from.querySelector(selector);
   const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
@@ -27,32 +27,4 @@
     const { title, category, status, text, page, images } = concepts[card.dataset.concept];
     Viewer.open(images.map(([file, alt]) => ({ src: `images/${file}.webp`, alt: `Render: ${alt}`, title, meta: category, status, text, href: page, linkText: 'Read more about this concept' })));
   }));
-
-  /* Contact form: checks the fields, but sends nothing in this design version */
-  const form = $('form');
-  const messages = { name: 'Please enter your name.', email: 'Please enter a valid email address.', subject: 'Please add a subject.', message: 'Please write a short message.' };
-  const check = (input) => {
-    const ok = input.validity.valid && (!input.required || input.value.trim() !== '');
-    let note = $('.error', input.parentElement);
-    input.setAttribute('aria-invalid', !ok);
-    if (ok) {
-      note?.remove();
-      input.removeAttribute('aria-describedby');
-    } else if (!note) {
-      note = document.createElement('p');
-      note.className = 'error';
-      note.id = `${input.id}-error`;
-      note.textContent = messages[input.name];
-      input.after(note);
-      input.setAttribute('aria-describedby', note.id);
-    }
-    return ok;
-  };
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const wrong = $$('input, textarea', form).filter((input) => !check(input));
-    wrong[0]?.focus();
-    $('[role=status]', form).textContent = wrong.length ? '' : 'This is a design preview, so nothing was sent. The form will work on the finished site.';
-  });
-  form.addEventListener('input', (e) => e.target.getAttribute('aria-invalid') === 'true' && check(e.target));
 })();

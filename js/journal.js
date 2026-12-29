@@ -44,6 +44,12 @@
     }
   }
 
+  /* The chosen picture grows into the article's own picture */
+  document.querySelector('.journal').addEventListener('click', (e) => {
+    const frame = e.target.closest('a')?.querySelector('.frame');
+    for (const f of document.querySelectorAll('.journal .frame')) f.style.viewTransitionName = f === frame ? 'article' : '';
+  });
+
   field.addEventListener('input', apply);
   group.addEventListener('click', (e) => {
     const button = e.target.closest('button');
