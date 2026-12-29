@@ -21,6 +21,8 @@ node build.js
 | `src/pages/` | Content of each page |
 | `src/data/experiments.js` | The 12 experiments: facts, story, captions, source post |
 | `experiments/` | One generated page per experiment |
+| `src/data/audiences.js` | Contact page: questions, links and form fields for each kind of visitor |
+| `src/data/evidence.js` | Safety page: how far each claim has got |
 | `src/data/journal.js` | Every journal entry: date, topic, picture and where it leads |
 | `src/data/articles.js` | The 7 full articles |
 | `journal/` | One generated page per article |
@@ -33,6 +35,8 @@ node build.js
 | `assets/js/cutaway.js` | Cross-section drawing on the Process page |
 | `assets/js/wall.js` | Experiment filters |
 | `assets/js/specimen.js` | Before/after slider and deep zoom |
+| `assets/js/contact.js` | Contact page that follows who is writing |
+| `assets/js/guess.js`, `assets/js/grains.js` | Sand question on the Safety page, sand number on the 404 page |
 | `assets/js/journal.js` | Journal search, topics, order and core sample |
 | `assets/js/journey.js` | Zoom-out from hand to harbor on the Applications page |
 | `assets/js/points.js` | Clickable points on application pictures |
@@ -45,11 +49,12 @@ node build.js
 2. **The material** (done): Process, Experiments, Experiment detail
 3. **The future** (done): Applications, Application detail
 4. **The story** (done): Journal, Article, About
-5. **Finish:** Contact, Safety and limits, Page not found, full testing
+5. **Finish** (done): Contact, Safety and limits, Page not found, full testing
 
 ## Before launch
 
 - The contact form checks its fields but sends nothing.
+- `404.html` uses relative addresses so that it works from a folder. On a server, give its links and files addresses that start with `/`.
 - The page is marked `noindex`. Remove that tag when the site goes live.
 - Photographs and renders come from Pete Abrams' public blogs. Confirm permission, and credit for the renders, before launch.
 - Photographs still needed: repaired hammer head, coffee-cup modules, harbor test pod, portrait of Pete.

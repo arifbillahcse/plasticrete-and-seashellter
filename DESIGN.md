@@ -94,6 +94,9 @@ It ends by changing into the **real photograph** of the finished ring, with a li
 | Concept render | Opens through a growing hexagon | Looking out of a pod |
 | Process page | A cross-section is wrapped, buried, fused and cooled as you scroll | Seeing inside the sand |
 | Experiments wall | Pieces slide to new places when filtered | Sorting samples on a table |
+| Contact | Photo, questions and form change with the chosen visitor | Everybody brings something different |
+| Safety | Evidence bars fill only as far as a claim has got | Honest progress |
+| Page not found | 404 in loose grains that scatter and settle | Not fused yet |
 | Journal | A core sample beside the notes, one layer for each; filtering fades the other layers | A record built up layer by layer |
 | Article | A film, sand and solid line fills as you read | Progress |
 | About | Chapters stack over each other, leaving their edges showing | Wraps of film |

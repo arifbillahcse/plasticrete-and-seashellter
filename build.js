@@ -8,6 +8,7 @@ const [head, header, footer] = ['head', 'header', 'footer'].map(p => read(`parti
 const experiments = require('./src/data/experiments.js'), sizes = JSON.parse(read('data/images.json'));
 const applications = require('./src/data/applications.js'), appSizes = JSON.parse(read('data/app-images.json'));
 const { topics, entries } = require('./src/data/journal.js'), articles = require('./src/data/articles.js');
+const audiences = require('./src/data/audiences.js'), evidence = require('./src/data/evidence.js');
 
 const types = { sample: 'Samples', joint: 'Joints', ring: 'Rings', container: 'Containers', tool: 'Tools' };
 const img = (e, n, at, eager) => {
@@ -32,6 +33,25 @@ const outside = e => e.to.startsWith('http');
 const kind = e => outside(e) ? (e.to.includes('canvasrebel') ? 'Read on CanvasRebel' : 'Original post') : e.to.startsWith('journal/') ? 'Article' : e.to.startsWith('experiments/') ? 'See the piece' : 'See the application';
 
 const render = {
+  who: () => `<fieldset class="who-list"><legend>I’m …</legend>
+${audiences.map((a, i) => `        <label id="${a.key}"><input type="radio" name="who" value="${a.key}"${i === audiences.length - 1 ? ' checked' : ''}><span>${a.name}</span></label>`).join('\n')}
+      </fieldset>`,
+  whophotos: () => `<div class="who-photos" aria-hidden="true">
+${audiences.map((a, i) => { const last = i === audiences.length - 1; return '      ' + appImg(a.photo[0], '', '(min-width:900px) 45vw, 100vw', last).replace('<img ', `<img data-who="${a.key}"${last ? ' class="is-on"' : ''} `); }).join('\n')}
+    </div>`,
+  asks: () => `<div class="asks" aria-live="polite">
+${audiences.map(a => `        <article data-who="${a.key}" data-subject="${esc(a.subject)}" data-fields="${esc(JSON.stringify(a.fields))}">
+          <h2>${a.title}</h2>
+          <ul>${a.asks.map(q => `<li>${q}</li>`).join('')}</ul>
+          <p>${a.links.map(([u, t]) => `<a class="text-link" href="${u}">${t}</a>`).join(' ')}</p>
+        </article>`).join('\n')}
+      </div>`,
+  evidence: () => { const cols = ['Idea', 'Made', 'In trial', 'Tested']; return `<table>
+      <thead><tr><th scope="col">Claim</th>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+      <tbody>
+${evidence.map(([claim, n, note]) => `        <tr><th scope="row">${claim}<small>${note}</small></th>${cols.map((c, i) => `<td${i < n ? ' class="is-done"' : ''}><span class="sr">${i < n ? 'Yes' : 'No'}</span></td>`).join('')}</tr>`).join('\n')}
+      </tbody>
+    </table>`; },
   topics: () => `<form class="filters log-filters" aria-label="Filter the journal">
     <fieldset><legend class="sr">Topic</legend>
       <label><input type="radio" name="topic" value="all" checked>${count('All', entries.length)}</label>

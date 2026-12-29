@@ -52,9 +52,11 @@
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    status.textContent = '';
-    var bad = Array.from(form.querySelectorAll('input, textarea')).filter(function (f) { return !check(f); });
+    if (status) status.textContent = '';
+    var bad = Array.from(form.querySelectorAll('[required]')).filter(function (f) { return !check(f); });
     if (bad.length) { bad[0].focus(); return; }
+    // The contact page answers this event with its own thank-you panel.
+    if (!form.dispatchEvent(new CustomEvent('preview-sent', { cancelable: true }))) return;
     status.textContent = 'This is a design preview, so your message was not sent.';
   });
   form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) check(e.target); });

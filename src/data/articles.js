@@ -75,7 +75,7 @@ module.exports = {
       ['p', 'Wrapped, the ring weighs 127 grams. That makes 87 grams of film.'],
       ['img', 'x/ring-5', 'The ring wrapped in clear film on a scale', 'Wrapped: 127 g'],
       ['h', 'The sand'],
-      ['p', 'The sand spent an hour or two on a propane grill, until it was above 180 °C. Pete let it settle back to 180 °C and poured it over the ring. Then he left it alone until it was cool.'],
+      ['p', 'The sand spent an hour or two on a propane grill, until it was above 180 °C. Pete let it settle back to 180 °C and poured it over the ring. Then he left it alone until it was cool.'],
       ['p', 'The heat joined the layers of film to each other and to the first grains of sand. After the loose sand was scraped off, 37 grams of it had stayed.'],
       ['h', 'The mistake'],
       ['p', 'The top came out well. The underside did not: the sand never got there properly. Next time the ring should be raised, or some hot sand poured in first.'],
@@ -101,14 +101,14 @@ module.exports = {
   },
   'black-volcanic-sand': {
     hero: ['x/volcanic-band-2', 'An infrared thermometer pointed at black sand in a pot on a stove', 'Black sand on an electric stove. January 2022.'], status: 'made',
-    facts: [['Sand', 'Fine, black, volcanic'], ['Heat', 'Electric stove, setting 6'], ['Time to heat', '10 minutes'], ['Temperature', 'Over 200 °C']],
+    facts: [['Sand', 'Fine, black, volcanic'], ['Heat', 'Electric stove, setting 6'], ['Time to heat', '10 minutes'], ['Temperature', 'Over 200 °C']],
     body: [
       ['q', 'When life gives you lemons, grab the tequila.'],
       ['p', 'January 2022, and no propane grill this time. Two hundred meters from Pete’s door was a supply of clean, fine, black sand.'],
       ['p', 'He filled an empty coconut with it, tipped it into his bean pot and turned on the kitchen stove.'],
       safe,
       ['h', 'Ten minutes'],
-      ['p', 'The black sand was over 200 °C in ten minutes. On the propane grill at home, sand takes an hour or two.'],
+      ['p', 'The black sand was over 200 °C in ten minutes. On the propane grill at home, sand takes an hour or two.'],
       ['q', 'Why the hell am I messing around with propane grill?'],
       ['p', 'Dark sand soaks up heat well, and this was a small pot rather than a full tray. How much each of those matters has not been measured.'],
       ['h', 'A small band'],
@@ -121,7 +121,7 @@ module.exports = {
   },
   'dialing-it-in': {
     hero: ['sand-rig', 'A bucket on a wire stand with a pipe pouring sand onto a white table', 'The rig: a bucket, a pipe and electric heat. March 2021.'], status: 'made',
-    facts: [['Tried', 'Grill, burner, electric rig, stove'], ['Went wrong', 'Almost always too hot'], ['Usual target now', 'About 180 °C']],
+    facts: [['Tried', 'Grill, burner, electric rig, stove'], ['Went wrong', 'Almost always too hot'], ['Usual target now', 'About 180 °C']],
     body: [
       ['p', 'Too cool, and film stays a loose bundle. Too hot, and it runs. Everything in this workshop depends on the narrow space between the two, and for the first year Pete was mostly on the wrong side of it.'],
       ['p', 'This page puts six of his posts side by side.'],
@@ -140,7 +140,7 @@ module.exports = {
       ['p', 'A useful clue. Sand on a burner does not behave like sand warmed slowly in a grill, so the way it is heated matters as well as the number on the thermometer. The seedling box is “still too hot, but dialing it in.”'],
       ['img', 'seed-box', 'A film-wrapped box standing in a steel pot of sand', 'The seedling box, March 2022.'],
       ['h', 'What changed'],
-      ['p', 'He began to let the sand settle before pouring. It goes past 180 °C on the grill, rests, and is used once it has come back down. The ring from December 2021 was made that way.']
+      ['p', 'He began to let the sand settle before pouring. It goes past 180 °C on the grill, rests, and is used once it has come back down. The ring from December 2021 was made that way.']
     ],
     more: ['experiments/overheated-block.html', 'journal/how-the-ring-was-made.html'],
     source: [[P + '2021/02/24/layers-on-layers/', 'Layers on layers'], [P + '2021/03/02/still-too-hot/', 'Still too hot'], [P + '2021/03/26/electric-sand-pid-and-thermocouples-on-ebay-order/', 'Electric sand'], [P + '2021/11/12/title/', 'Ka-blooey'], [P + '2022/03/15/sand-heating-and-seasteading-meetup/', 'Sand heating']]

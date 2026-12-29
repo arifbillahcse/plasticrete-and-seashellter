@@ -1,18 +1,47 @@
 <!--
 title: Contact | Plasticrete
-description: Ask a question, share an idea or work with the Plasticrete project.
+description: Ask a question, share a skill, offer plastic film or work with the Plasticrete project.
 class: inner page-contact
-scripts:
+scripts: contact
 -->
-  <section class="opener" id="top">
-    <div class="opener-photo"><img src="assets/img/bamboo-cross-1280.webp" srcset="assets/img/bamboo-cross-720.webp 720w, assets/img/bamboo-cross-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1080" height="1350" alt="Two crossed bamboo strips joined by a sandy knot of fused film" fetchpriority="high"></div>
-    <div class="opener-text">
+  <section class="who" id="top">
+    <div class="who-text wrap">
       <h1><b style="--w:250">Ask</b> <b style="--w:520">a good</b> <b style="--w:900">question.</b></h1>
-      <p class="lead">Researchers, makers, architects and the simply curious are all welcome.</p>
+  {{who}}
     </div>
-    <p class="opener-caption">A bamboo cross, joined with film and sand.</p>
+  {{whophotos}}
   </section>
 
-  <p class="coming wrap"><span><strong>Page in design.</strong> The full Contact page is still being made. Until then, there is a short version on the homepage.</span> <a class="button button-outline" href="index.html#contact">Use the form</a></p>
+  <section class="contact letter" id="write" aria-label="Write to Pete">
+    <div class="wrap contact-grid">
+  {{asks}}
+      <div>
+        <form class="form" novalidate>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field-full extra" hidden></div>
+          <div class="field field-full"><label for="f-subject">Subject</label><input id="f-subject" name="subject" required></div>
+          <div class="field field-full"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" required></textarea></div>
+          <div class="field-full"><button class="button" type="submit">Send message</button></div>
+        </form>
+        <div class="form-done" hidden tabindex="-1">
+          <h2>That would be on its way.</h2>
+          <p>This is a design preview, so your message was not sent and nothing was saved. On the finished site this page thanks the visitor and the message reaches Pete.</p>
+          <button class="button button-outline" type="button">Back to the form</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap before" aria-labelledby="before-title">
+    <h2 id="before-title">Before you write</h2>
+    <div>
+      <details><summary>Can I buy Plasticrete?</summary><p>Not today. It is an experiment, and every piece so far has been made by hand, one at a time.</p></details>
+      <details><summary>Can you send me the recipe?</summary><p>The <a href="process.html">Process page</a> shows what happens and why. It leaves out step-by-step instructions on purpose, because hot sand and heated plastic can hurt you.</p></details>
+      <details><summary>Can I come to a workshop?</summary><p>Workshops have been held in Brooklyn since 2021. Choose “A maker or artist” above and ask about the next one.</p></details>
+      <details><summary>Isn’t plastic in the sea the problem?</summary><p>Yes, and that is a fair question. Whether any plastic comes loose from this material is still open, which is why one small pod is being watched for a year before anything larger. <a href="safety.html">See what has and hasn’t been tested</a>.</p></details>
+      <details><summary>Is this the same project as Seashellter?</summary><p>They are sister projects. Plasticrete is the material. <a href="https://seashellter.com/">Seashellter</a> is the floating architecture it might one day be used for.</p></details>
+    </div>
+  </section>
 
   <a class="next" href="process.html"><span class="wrap"><span>Next</span><b>Process</b></span></a>
