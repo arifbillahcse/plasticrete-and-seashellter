@@ -5,6 +5,7 @@
   const stage = root.querySelector('.assembly-stage');
   const canvas = stage.querySelector('canvas');
   const steps = [...stage.querySelectorAll('.steps li')];
+  const bars = [...stage.querySelectorAll('.progress i')];
   const still = () => root.classList.add('still');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return still();
 
@@ -234,6 +235,8 @@
 
       const step = t < 0.75 ? 0 : t < 1.75 ? 1 : t < 2.85 ? 2 : 3;
       steps.forEach((li, k) => li.classList.toggle('on', k === step));
+      const starts = [0, 0.75, 1.75, 2.85, 4.2];
+      bars.forEach((bar, k) => bar.style.setProperty('--done', clamp((t - starts[k]) / (starts[k + 1] - starts[k]))));
       stage.classList.toggle('sunk', t > 4.2);
       stage.dataset.under = under > 0.5 ? '1' : '';
     }
