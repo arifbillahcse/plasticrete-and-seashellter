@@ -9,6 +9,7 @@ const experiments = require('./src/data/experiments.js'), sizes = JSON.parse(rea
 const applications = require('./src/data/applications.js'), appSizes = JSON.parse(read('data/app-images.json'));
 const { topics, entries } = require('./src/data/journal.js'), articles = require('./src/data/articles.js');
 const audiences = require('./src/data/audiences.js'), evidence = require('./src/data/evidence.js');
+const farm = require('./src/farm.js'), hollowShape = require('./assets/js/hollow.js');
 
 const types = { sample: 'Samples', joint: 'Joints', ring: 'Rings', container: 'Containers', tool: 'Tools' };
 const img = (e, n, at, eager) => {
@@ -99,6 +100,17 @@ ${experiments.map(e => `    <li class="exp" data-type="${e.type}"${e.wrong ? ' d
   </ul>`
 };
 
+render.farm = farm;
+render.hollow = () => {
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const tones = ['#B99563', '#CBAA78', '#A5814F', '#DCC49B', '#8C6B40'];
+  const grains = (h, id) => `<pattern id="${id}" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="${h}"/>${Array.from({ length: 150 }, () => `<circle cx="${(rnd() * 80).toFixed(1)}" cy="${(rnd() * 80).toFixed(1)}" r="${(1.3 + rnd() * 2).toFixed(1)}" fill="${tones[Math.floor(rnd() * 5)]}"/>`).join('')}</pattern>`;
+  return [['Empty', 'The sand pushes in from every side and nothing pushes back. The shape folds.', false], ['Filled with sand', 'The sand inside pushes back while the layers fuse, so the shape stays open.', true]].map(([t, d, filled], i) => {
+    const s = hollowShape(1, filled);
+    return `<figure class="is-pressed"><svg viewBox="0 0 400 380" role="img" aria-label="${filled ? 'A cup of film filled with sand keeps its shape when buried' : 'An empty cup of film is pressed flat when buried'}"><defs>${grains('#C9AE88', 'grain-' + i)}</defs><rect class="hollow-sand" y="74" width="400" height="640" fill="url(#grain-${i})"/><path class="hollow-air" d="${s.inside}"/>${filled ? `<path class="hollow-fill" d="${s.inside}" fill="url(#grain-${i})"/>` : ''}${s.walls.map(w => `<path class="hollow-wall" d="${w}"/>`).join('')}<path class="hollow-push" d="M20 190h52m-16-12 16 12-16 12M380 190h-52m16-12-16 12 16 12"/></svg><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`;
+  }).join('\n    ');
+};
+
 function detail(e, i) {
   const next = experiments[(i + 1) % experiments.length], f = `assets/img/x/${e.slug}`;
   const zoom = `<a class="zoom-open" href="${f}-1-2400.webp">${img(e, 1, '(min-width:900px) 58vw, 100vw', true)}<span>Look closer</span></a>`;
@@ -169,7 +181,7 @@ ${a.points.map(([, , t, d], n) => `      <li id="point-${n + 1}"><h2>${t}</h2><p
 ${a.story.map(p => `    <p>${p}</p>`).join('\n')}
     <p><a class="text-link" href="${a.source[0]}">${a.source[1]}</a></p>
   </div>
-${a.rings ? `\n${read('partials/rings.html')}` : ''}
+${a.rings ? `\n${read('partials/rings.html')}` : ''}${a.veneer ? `\n${read('partials/veneer.html')}` : ''}
   <section class="known" aria-label="What is known and what is open">
     <div class="wrap">
       <div><h2>Known</h2><ul>

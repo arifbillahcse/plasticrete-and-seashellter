@@ -127,6 +127,7 @@ Making an object is not the same as testing it, so the two are kept apart. The s
 |---|---|---|
 | 1 | **Hero** | Headline, one sentence, two buttons, film already drifting |
 | 2 | **The transformation** | The ring animation. Covers both "The Innovation" and "How It Works" |
+| 2b | **Where the film comes from** | A bale through four seasons, ending in a heap of dirty film. The waste is the reason for the project |
 | 3 | **Experiments** | One large feature and four smaller, uneven in size, each with date and status |
 | 4 | **In the water now** | The one-year immersion trial in Accabonac Harbor, New York |
 | 5 | **What it could become** | Applications as large images, each with a status label |
@@ -136,8 +137,8 @@ Making an object is not the same as testing it, so the two are kept apart. The s
 
 ### Draft wording
 
-- **Headline:** Turning plastic waste into rigid possibilities.
-- **Supporting line:** Layers of thin plastic film, fused in hot sand, become a rigid solid. This is where the experiments are documented.
+- **Headline:** Giving discarded plastic film a new purpose.
+- **Supporting line:** Used film from farms is dirty and hard to recycle. Wrapped in layers and fused in hot sand, it can turn rigid. This is an ongoing experiment, documented here.
 - **Buttons:** Explore the process / Discover the experiments
 - **Experiments:** From simple experiments to new possibilities.
 - **Applications:** Exploring what this material could become.
@@ -157,6 +158,8 @@ Making an object is not the same as testing it, so the two are kept apart. The s
 ## 9. Images
 
 - Real project photographs only for anything described as made or tested. Never AI or stock images of the material.
+- Film is shown used and dirty. Clean, shiny film is only shown where a real photograph records it.
+- Rough surfaces are a feature, never described as a flaw to polish away.
 - Renders always carry a Concept label.
 - Two photo types: close surface texture shown very large, and objects shown whole on a plain workshop surface.
 - Keep natural color. Correct exposure and crop, but do not restyle.

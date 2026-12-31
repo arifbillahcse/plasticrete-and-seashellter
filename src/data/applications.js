@@ -27,7 +27,7 @@ module.exports = [
       [12, 81, 'Bare blade', 'The saw blade runs into the grip and is held by the film around it.'],
       [23, 55, 'Sand line', 'Sand stayed on where it touched soft film.']
     ],
-    story: ['Many broken things only need a new handle. Film can be wrapped straight onto the old part, so there is no mold to make and nothing to match.', 'So far that means saw blades, a bicycle handlebar and a broom.'],
+    story: ['Many broken things only need a new handle. Film can be wrapped straight onto the old part, so there is no mold to make and nothing to match.', 'So far that means saw blades, a bicycle handlebar, a broom and a cracked handle.'],
     known: ['Grips can be formed directly on metal and plastic parts', 'Color and print from the bags can stay visible'],
     open: ['How long a grip lasts in daily use', 'How it feels when wet or cold'],
     shots: [['grip-bike', 'Rounded sandy end of a handlebar grip on a blue bicycle', 'A new grip for a bicycle, April 2021'], ['broom', 'A broom standing in a cardboard tube inside a pot of sand', 'Repairing a broom, July 2022']],
@@ -40,11 +40,12 @@ module.exports = [
       [55, 29, 'Fused film', 'The thick pale band was many separate sheets. Now it is one.'],
       [8, 45, 'Single layers', 'At the edge, thin dark sheets can still be counted one by one.'],
       [45, 62, 'Rough face', 'Bonded sand gives the surface texture. Whether that is enough grip for a path has not been measured.'],
-      [72, 84, 'Folded film', 'Loose film left over at the face. A real panel would need a clean, even finish.']
+      [72, 84, 'Folded film', 'Loose film left over at the face. Folds and pockets like this are not always a fault: rough places give plants something to hold.']
     ],
     story: ['Flat is the most useful shape in building, and one of the hardest to get right. The whole face has to heat evenly, or one side fuses while the other stays loose.', 'Not everything has worked. A first attempt at a 2×4, the standard American timber size, failed in January 2023.'],
+    veneer: true,
     known: ['Small flat tiles come out even and hold together', 'A first 2×4 prototype failed'],
-    open: ['How to heat a large flat piece evenly', 'Strength, stiffness and slip', 'How it behaves in a fire'],
+    open: ['How well film and wood veneer hold together', 'How to heat a large flat piece evenly', 'Strength, stiffness and slip', 'How it behaves in a fire'],
     shots: [['panel-tile', 'The back of a sandy tile held in one hand', 'A hand-sized tile, March 2021']],
     pieces: ['hand-tile', 'workshop-sample', 'overheated-block'], source: [blog + '2023/01/27/martin-alberto2x4-initial-prototypefail/', 'Watch the 2×4 that failed']
   },

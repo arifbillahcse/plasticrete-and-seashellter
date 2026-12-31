@@ -46,14 +46,16 @@
     'void main(){vec3 p=pos(aUv);float e=.012;vec3 dx=pos(aUv+vec2(e,0))-p,dy=pos(aUv+vec2(0,e))-p;vN=normalize(cross(dx,dy)+1e-6);vUv=aUv;gl_Position=vec4(p.xy*uScale+uCenter,0,1);}'
   ].join('\n');
   var filmFS = HEAD + NOISE + [
-    'in vec2 vUv; in vec3 vN; out vec4 o; uniform vec3 uTint; uniform float uDepth,uFade; uniform vec2 uSize; uniform int uId;',
+    'in vec2 vUv; in vec3 vN; out vec4 o; uniform vec3 uTint,uBack; uniform float uDepth,uFade; uniform vec2 uSize; uniform int uId;',
     'void main(){vec2 q=vUv*uSize*vec2(9.,5.)+float(uId)*13.;float e=.05;float n=fbm(q),nx=fbm(q+vec2(e,0))-n,ny=fbm(q+vec2(0,e))-n;',
     ' vec3 N=normalize(vN*sign(vN.z+1e-4)+vec3(nx,ny,0.)*4.2);',
     ' vec3 L=normalize(vec3(-.45,.6,.75));float d=dot(N,L);float s=pow(max(dot(N,normalize(L+vec3(0,0,1))),0.),46.);',
     ' float fold=1.-abs(N.z);float ridge=smoothstep(.10,.0,abs(n-.47))*.22;',
-    ' float a=uDepth+fold*.75+ridge*uDepth*1.6;vec3 c=uTint*(.62+.5*d);',
+    ' float a=uDepth+fold*.75+ridge*uDepth*1.6;float side=smoothstep(-.12,.12,vN.z);vec3 c=mix(uBack,uTint,side)*(.58+.5*d);',
+    ' vec2 m=vUv*uSize*4.+float(uId)*7.;m+=1.6*vec2(fbm(m*1.7),fbm(m*1.7+5.));float mud=smoothstep(.50,.74,fbm(m))*(.35+.65*fbm(m*9.));float dust=smoothstep(.35,.75,fbm(m*.8+20.))*.22;float fleck=smoothstep(.62,.72,fbm(m*11.+3.))*smoothstep(.42,.6,fbm(m*1.3+8.));mud=clamp(mud*1.25+dust+fleck*.6,0.,.92);',
+    ' c=mix(c,vec3(.36,.27,.18)*(.6+.5*d),mud);s*=1.-mud*.85;a=max(a,mud*.92);',
     ' vec2 b=min(vUv,1.-vUv)*uSize;float w=.012+.02*noise(vUv*30.);float edge=smoothstep(0.,w,min(b.x,b.y));',
-    ' a=clamp(a,0.,.92);vec4 col=vec4(c*a,a);col=col*(1.-s*.85)+vec4(vec3(1.),1.)*s*.85;o=col*edge*uFade;}'
+    ' a=clamp(a,0.,.97);vec4 col=vec4(c*a,a);col=col*(1.-s*.45)+vec4(vec3(1.),1.)*s*.45;o=col*edge*uFade;}'
   ].join('\n');
 
   // Cardboard form, wound film and the bed of sand.
@@ -137,14 +139,15 @@
   var R = new Float32Array(144);
   INNER.forEach(function (v, i) { R[i * 2] = v; R[i * 2 + 1] = OUTER[i]; });
 
-  // x, y, rotation | width, height | tint | opacity
+  // x, y, rotation | width, height | outside and inside color | opacity
+  var BLACK = [.13, .125, .12];
   var SHEETS = [
-    { at: [.35, .62, .5], size: [1.7, .95], tint: [.62, .70, .76], depth: .13 },
-    { at: [-.75, -.55, -.35], size: [1.25, .8], tint: [.60, .68, .74], depth: .12 },
-    { at: [.1, -.1, -.55], size: [1.35, .78], tint: [.12, .37, .72], depth: .50 },
-    { at: [.75, -.62, .9], size: [1.3, .8], tint: [.62, .70, .75], depth: .14 },
-    { at: [-.45, .55, .2], size: [1.05, .62], tint: [.64, .71, .76], depth: .12 },
-    { at: [.7, .15, -1.1], size: [1.2, .55], tint: [.24, .50, .80], depth: .34 }
+    { at: [.35, .62, .5], size: [1.7, .95], tint: [.86, .85, .80], back: BLACK, depth: .80 },
+    { at: [-.38, -.62, -.35], size: [1.25, .8], tint: [.82, .81, .76], back: [.66, .65, .60], depth: .62 },
+    { at: [.1, -.1, -.55], size: [1.35, .78], tint: [.90, .89, .85], back: BLACK, depth: .90 },
+    { at: [.75, -.62, .9], size: [1.3, .8], tint: BLACK, back: [.80, .79, .74], depth: .93 },
+    { at: [-.3, .6, .2], size: [1.05, .62], tint: [.84, .83, .78], back: [.68, .67, .62], depth: .55 },
+    { at: [.7, .15, -1.1], size: [1.2, .55], tint: [.62, .69, .58], back: [.50, .56, .47], depth: .72 }
   ];
 
   var HEADER = 64, W, H, dpr, layout; // H is the canvas height, below the header
@@ -187,10 +190,10 @@
       gl.useProgram(film.p); gl.bindVertexArray(sheetGeo);
       gl.uniform2f(film.u.uScale, sx, sy); gl.uniform2f(film.u.uCenter, cx + lift * .5 * sx, cy + lift * sy); gl.uniform2fv(film.u.uR, R);
       gl.uniform1f(film.u.uTime, time); gl.uniform1f(film.u.uGather, gather); gl.uniform1f(film.u.uFade, fade);
-      gl.uniform1f(film.u.uSpread, (small.matches ? 1 : 1.15) - .45 * ramp(.2, 1, s));
+      gl.uniform1f(film.u.uSpread, (small.matches ? 1 : 1.05) - .45 * ramp(.2, 1, s));
       SHEETS.forEach(function (sh, i) {
         gl.uniform1i(film.u.uId, i); gl.uniform4f(film.u.uPlace, sh.at[0], sh.at[1], sh.at[2] + s * .25, 0); gl.uniform2fv(film.u.uSize, sh.size);
-        gl.uniform3fv(film.u.uTint, sh.tint); gl.uniform1f(film.u.uDepth, sh.depth);
+        gl.uniform3fv(film.u.uTint, sh.tint); gl.uniform3fv(film.u.uBack, sh.back); gl.uniform1f(film.u.uDepth, sh.depth);
         gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
       });
     }

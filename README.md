@@ -21,6 +21,7 @@ node build.js
 | `src/pages/` | Content of each page |
 | `src/data/experiments.js` | The 12 experiments: facts, story, captions, source post |
 | `experiments/` | One generated page per experiment |
+| `src/farm.js` | Draws the bale-to-waste scene on the homepage |
 | `src/data/audiences.js` | Contact page: questions, links and form fields for each kind of visitor |
 | `src/data/evidence.js` | Safety page: how far each claim has got |
 | `src/data/journal.js` | Every journal entry: date, topic, picture and where it leads |
@@ -32,6 +33,7 @@ node build.js
 | `assets/css/style.css` | All styles |
 | `assets/js/ring.js` | Film-to-solid ring animation (WebGL2, no library) |
 | `assets/js/effects.js` | Page transitions and scroll-linked section effects |
+| `assets/js/hollow.js` | Empty and sand-filled shapes on the Process page |
 | `assets/js/cutaway.js` | Cross-section drawing on the Process page |
 | `assets/js/wall.js` | Experiment filters |
 | `assets/js/specimen.js` | Before/after slider and deep zoom |

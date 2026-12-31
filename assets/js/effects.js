@@ -47,7 +47,7 @@
   function ease(v) { return v * v * (3 - 2 * v); }
 
   var items = Array.from(document.querySelectorAll('[data-progress]')).map(function (el) {
-    return { el: el, pin: el.dataset.progress === 'pin', words: Array.from(el.querySelectorAll('[data-w]')), last: -1 };
+    return { el: el, pin: el.dataset.progress === 'pin', words: Array.from(el.querySelectorAll('[data-w]')), steps: Array.from(el.querySelectorAll('[data-at]')), last: -1 };
   });
   function paint(item, p) {
     if (Math.abs(p - item.last) < .0005) return;
@@ -63,6 +63,8 @@
     }
     item.el.style.setProperty('--p', p.toFixed(4));
     item.el.classList.toggle('is-open', p > .72);
+    var on = item.steps.findIndex(function (li) { return p < +li.dataset.at; });
+    item.steps.forEach(function (li, i) { li.classList.toggle('is-active', i === on); });
   }
   var queued = false;
   function update() {
