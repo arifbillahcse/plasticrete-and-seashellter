@@ -34,28 +34,33 @@
   // Film: translucent sheets that drift, then bend around the ring.
   var filmVS = HEAD + RADII + [
     'layout(location=0) in vec2 aUv; uniform vec2 uScale,uCenter; uniform float uTime,uGather,uSpread; uniform int uId;',
-    'uniform vec4 uPlace; uniform vec2 uSize; out vec2 vUv; out vec3 vN;',
+    'uniform vec4 uPlace; uniform vec2 uSize,uWind; out vec2 vUv; out vec3 vN;',
     'vec3 pos(vec2 uv){float f=float(uId);vec2 q=(uv-.5)*uSize;float t=uTime*.35+f*2.1;',
     ' float z=.13*sin(q.x*4.2+t+f)+.09*sin(q.y*6.+q.x*2.5-t*1.3+f*3.)+.05*sin(q.x*11.-q.y*7.+t*1.1);',
     ' q+=vec2(.09*sin(q.y*5.+t),.10*sin(q.x*4.+t*.8+f));',
     ' float a=uPlace.z+.16*sin(t*.5);q=mat2(cos(a),-sin(a),sin(a),cos(a))*q;',
     ' vec2 loose=uPlace.xy*uSpread+q+vec2(.05*sin(t*.6),.07*cos(t*.5));',
+    ' vec2 g2=loose-uWind;float near=exp(-dot(g2,g2)*3.2)*uPlace.w;loose+=normalize(g2+1e-4)*near*.16;z+=near*.55;',
     ' float an=(f+uv.x*1.3)/6.*6.2831853;vec2 r=radii(an);float rr=mix(r.x,r.y,uv.y);vec2 ring=vec2(cos(an),-sin(an))*rr;',
     ' float g=smoothstep(0.,1.,clamp(uGather*1.5-uv.x*.5,0.,1.));',
     ' return vec3(mix(loose,ring,g),z*(1.-g)+g*.1*sin(uv.y*3.14159));}',
     'void main(){vec3 p=pos(aUv);float e=.012;vec3 dx=pos(aUv+vec2(e,0))-p,dy=pos(aUv+vec2(0,e))-p;vN=normalize(cross(dx,dy)+1e-6);vUv=aUv;gl_Position=vec4(p.xy*uScale+uCenter,0,1);}'
   ].join('\n');
+  // The crumple and the mud come from a texture (film-texture.js); the shine is a made-up sky with two bright windows.
   var filmFS = HEAD + NOISE + [
-    'in vec2 vUv; in vec3 vN; out vec4 o; uniform vec3 uTint,uBack; uniform float uDepth,uFade; uniform vec2 uSize; uniform int uId;',
-    'void main(){vec2 q=vUv*uSize*vec2(9.,5.)+float(uId)*13.;float e=.05;float n=fbm(q),nx=fbm(q+vec2(e,0))-n,ny=fbm(q+vec2(0,e))-n;',
-    ' vec3 N=normalize(vN*sign(vN.z+1e-4)+vec3(nx,ny,0.)*4.2);',
-    ' vec3 L=normalize(vec3(-.45,.6,.75));float d=dot(N,L);float s=pow(max(dot(N,normalize(L+vec3(0,0,1))),0.),46.);',
-    ' float fold=1.-abs(N.z);float ridge=smoothstep(.10,.0,abs(n-.47))*.22;',
-    ' float a=uDepth+fold*.75+ridge*uDepth*1.6;float side=smoothstep(-.12,.12,vN.z);vec3 c=mix(uBack,uTint,side)*(.58+.5*d);',
-    ' vec2 m=vUv*uSize*4.+float(uId)*7.;m+=1.6*vec2(fbm(m*1.7),fbm(m*1.7+5.));float mud=smoothstep(.50,.74,fbm(m))*(.35+.65*fbm(m*9.));float dust=smoothstep(.35,.75,fbm(m*.8+20.))*.22;float fleck=smoothstep(.62,.72,fbm(m*11.+3.))*smoothstep(.42,.6,fbm(m*1.3+8.));mud=clamp(mud*1.25+dust+fleck*.6,0.,.92);',
-    ' c=mix(c,vec3(.36,.27,.18)*(.6+.5*d),mud);s*=1.-mud*.85;a=max(a,mud*.92);',
-    ' vec2 b=min(vUv,1.-vUv)*uSize;float w=.012+.02*noise(vUv*30.);float edge=smoothstep(0.,w,min(b.x,b.y));',
-    ' a=clamp(a,0.,.97);vec4 col=vec4(c*a,a);col=col*(1.-s*.45)+vec4(vec3(1.),1.)*s*.45;o=col*edge*uFade;}'
+    'in vec2 vUv; in vec3 vN; out vec4 o; uniform vec3 uTint,uBack; uniform float uDepth,uFade; uniform vec2 uSize; uniform int uId; uniform sampler2D uTex;',
+    'float win(vec2 r,vec2 c,vec2 s){vec2 d=abs(r-c)-s;return smoothstep(.16,-.06,max(d.x,d.y));}',
+    'vec3 sky(vec3 r){vec3 c=mix(vec3(.30,.27,.23),vec3(.80,.86,.92),smoothstep(-.35,.75,r.y));c+=vec3(1.5,1.42,1.28)*win(r.xy,vec2(-.42,.55),vec2(.20,.24));c+=vec3(.75,.82,.92)*win(r.xy,vec2(.62,.18),vec2(.07,.48));return c;}',
+    'void main(){float f=float(uId);vec2 q=vUv*uSize*.95+vec2(f*.37,f*.61);vec3 A=texture(uTex,q).rgb,B=texture(uTex,q*2.7+.31).rgb;',
+    ' vec2 n=(A.rg-.5)*2.+(B.rg-.5)*.9;float side=smoothstep(-.10,.10,vN.z);vec3 G=vN*sign(vN.z+1e-4);vec3 N=normalize(G+vec3(n*.62,0.));',
+    ' vec3 L=normalize(vec3(-.5,.65,.62));float d=max(dot(N,L),0.),wrap=dot(N,L)*.5+.5;',
+    ' float mud=clamp(A.b*1.15+B.b*A.b*.5-.05,0.,1.);float dust=texture(uTex,q*.31+.7).b;',
+    ' vec3 base=mix(uBack,uTint,side);base=mix(base,vec3(.46,.38,.28),dust*.30);base=mix(base,vec3(.245,.165,.095)*(.75+.5*B.g),mud*.94);',
+    ' float thin=(1.-abs(G.z))*.35;vec3 c=base*(.34+.42*wrap*wrap+.50*d)+base*vec3(1.,.93,.80)*thin*(1.-mud);',
+    ' vec3 V=vec3(0,0,1),R=reflect(-V,N);float F=.045+.75*pow(1.-max(N.z,0.),4.);float gloss=1.-mud*.88;c+=sky(R)*F*gloss*.85;',
+    ' float s=pow(max(dot(N,normalize(L+V)),0.),90.);c+=vec3(1.,.97,.90)*s*.85*gloss;',
+    ' vec2 b=min(vUv,1.-vUv)*uSize;float w=.010+.045*pow(noise(vUv*uSize*15.+f),2.);float edge=smoothstep(w,w+.007,min(b.x,b.y));',
+    ' float a=mix(uDepth,1.,max(mud,.55))*edge*uFade;c=c/(1.+c*.18);o=vec4(c*a,a);}'
   ].join('\n');
 
   // Cardboard form, wound film and the bed of sand.
@@ -121,7 +126,22 @@
   try { film = build(filmVS, filmFS); ring = build(ringVS, ringFS); sand = build(sandVS, sandFS); }
   catch (err) { console.warn('Ring animation unavailable:', err.message); fallBack(); return; }
 
-  var GX = 56, GY = 32, verts = [], idx = [];
+  // One grey pixel until the crumple texture is ready
+  var filmTex = gl.createTexture(), texImg = new Image();
+  gl.bindTexture(gl.TEXTURE_2D, filmTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 0, 255]));
+  texImg.onload = function () {
+    // Three grey pictures become the red, green and blue of one texture
+    var n = texImg.width, cv = document.createElement('canvas'); cv.width = n; cv.height = n * 3;
+    var cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(texImg, 0, 0);
+    var src = cx.getImageData(0, 0, n, n * 3).data, px = new Uint8Array(n * n * 4), i;
+    for (i = 0; i < n * n; i++) { px[i * 4] = src[i * 4]; px[i * 4 + 1] = src[(i + n * n) * 4]; px[i * 4 + 2] = src[(i + 2 * n * n) * 4]; px[i * 4 + 3] = 255; }
+    gl.bindTexture(gl.TEXTURE_2D, filmTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
+    var an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    energy = 1; wake();
+  };
+
+  var GX = 90, GY = 56, verts = [], idx = [];
   for (var y = 0; y <= GY; y++) for (var x = 0; x <= GX; x++) verts.push(x / GX, y / GY);
   for (y = 0; y < GY; y++) for (x = 0; x < GX; x++) { var k = y * (GX + 1) + x; idx.push(k, k + 1, k + GX + 1, k + 1, k + GX + 2, k + GX + 1); }
   var sheetGeo = geometry(new Float32Array(verts), 2, new Uint16Array(idx));
@@ -189,10 +209,11 @@
     if (fade > 0) {
       gl.useProgram(film.p); gl.bindVertexArray(sheetGeo);
       gl.uniform2f(film.u.uScale, sx, sy); gl.uniform2f(film.u.uCenter, cx + (small.matches ? lift * .5 : .24 * (1 - ramp(.1, .9, s))) * sx, cy + lift * sy); gl.uniform2fv(film.u.uR, R);
+      gl.uniform2f(film.u.uWind, windX, windY); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, filmTex); gl.uniform1i(film.u.uTex, 0);
       gl.uniform1f(film.u.uTime, time); gl.uniform1f(film.u.uGather, gather); gl.uniform1f(film.u.uFade, fade);
       gl.uniform1f(film.u.uSpread, (small.matches ? 1 : 1.05) - .45 * ramp(.2, 1, s));
       SHEETS.forEach(function (sh, i) {
-        gl.uniform1i(film.u.uId, i); gl.uniform4f(film.u.uPlace, sh.at[0], sh.at[1], sh.at[2] + s * .25, 0); gl.uniform2fv(film.u.uSize, sh.size);
+        gl.uniform1i(film.u.uId, i); gl.uniform4f(film.u.uPlace, sh.at[0], sh.at[1], sh.at[2] + s * .25, gust); gl.uniform2fv(film.u.uSize, sh.size);
         gl.uniform3fv(film.u.uTint, sh.tint); gl.uniform3fv(film.u.uBack, sh.back); gl.uniform1f(film.u.uDepth, sh.depth);
         gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
       });
@@ -208,12 +229,14 @@
 
   // Film drifts for a few seconds after loading or scrolling, then settles. Nothing loops forever.
   var now = target(), clock = 0, energy = 1, last = 0, frame = 0, visible = true, lost = false, active = -1;
+  var windX = 0, windY = 0, gust = 0, aimX = 0, aimY = 0, aimG = 0;
   function tick(t) {
     frame = 0;
     var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    var k = 1 - Math.exp(-dt * 5); windX += (aimX - windX) * k; windY += (aimY - windY) * k; gust += (aimG - gust) * k;
     var goal = target(), diff = goal - now;
     now = Math.abs(diff) < .0008 ? goal : now + diff * (1 - Math.exp(-dt * 9));
-    if (Math.abs(diff) > .001) energy = 1; else energy = Math.max(0, energy - dt / 6);
+    if (Math.abs(diff) > .001) energy = 1; else energy = Math.max(0, energy - dt / 10);
     clock += dt * Math.min(1, energy * 2);
     var step = Math.round(now);
     if (step !== active) { active = step; panels.forEach(function (p) { p.classList.toggle('is-active', +p.dataset.step === step); });
@@ -235,5 +258,12 @@
   panels.forEach(function (p) {
     p.addEventListener('focusin', function () { if (!p.classList.contains('is-active')) goTo(+p.dataset.step); });
   });
-  resize();
+  // The pointer pushes the loose film like a hand moving through it
+  stage.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch' || now > 1.4) return;
+    var b = canvas.getBoundingClientRect(), x = (e.clientX - b.left - layout.cx) / layout.rad, y = (layout.cy - (e.clientY - b.top)) / layout.rad;
+    aimX = x; aimY = y; aimG = 1; energy = 1; wake();
+  });
+  stage.addEventListener('pointerleave', function () { aimG = 0; energy = 1; wake(); });
+  resize(); texImg.src = window.FILM_TEXTURE;
 })();

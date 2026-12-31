@@ -50,13 +50,13 @@ module.exports = [
     pieces: ['hand-tile', 'workshop-sample', 'overheated-block'], source: [blog + '2023/01/27/martin-alberto2x4-initial-prototypefail/', 'Watch the 2×4 that failed']
   },
   {
-    slug: 'test-pod', title: 'The test pod', status: 'trial', note: 'Accabonac Harbor, New York', drawing: true, alt: 'Drawing of a six-sided pod sitting half under water',
+    slug: 'test-pod', title: 'The test pod', status: 'trial', note: 'Accabonac Harbor, New York', image: 'test-pod', alt: 'Computer render of a rough six-sided pod sitting half under water',
     line: 'A football-sized pod is spending a year in salt water.',
     points: [
-      [33, 40, 'Six-sided shell', 'Six sides let pods sit against each other without gaps, like honeycomb.'],
-      [50, 47, 'Opening', 'In the larger concept this is a window or a door.'],
-      [82, 63, 'The waterline', 'Waves, sun and air all meet here, so it is the hardest place for any material.'],
-      [50, 80, 'Under water', 'The question is what settles on the sandy surface, and what the sea does to it.']
+      [40, 34, 'Six-sided shell', 'Six sides let pods sit against each other without gaps, like honeycomb.'],
+      [56, 40, 'Opening', 'In the larger concept this is a window or a door.'],
+      [80, 53, 'The waterline', 'Waves, sun and air all meet here, so it is the hardest place for any material.'],
+      [47, 66, 'Under water', 'The question is what settles on the sandy surface, and what the sea does to it.']
     ],
     story: ['Before anyone talks about homes on water, one small pod has to survive a year in it.', 'It is the only step between the workshop samples and the large ideas that is happening right now.'],
     known: ['The pod is in the water'],

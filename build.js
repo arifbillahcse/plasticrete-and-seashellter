@@ -9,7 +9,7 @@ const experiments = require('./src/data/experiments.js'), sizes = JSON.parse(rea
 const applications = require('./src/data/applications.js'), appSizes = JSON.parse(read('data/app-images.json'));
 const { topics, entries } = require('./src/data/journal.js'), articles = require('./src/data/articles.js');
 const audiences = require('./src/data/audiences.js'), evidence = require('./src/data/evidence.js');
-const farm = require('./src/farm.js'), hollowShape = require('./assets/js/hollow.js');
+const farm = require('./src/farm.js');
 
 const types = { sample: 'Samples', joint: 'Joints', ring: 'Rings', container: 'Containers', tool: 'Tools' };
 const img = (e, n, at, eager) => {
@@ -80,7 +80,7 @@ ${entries.map((e, i) => !e.date.startsWith(y) ? '' : `          <li class="note$
   uses: () => Object.keys(states).map(s => `<div class="use-group">
       <h3 class="status status-${s}">${states[s]}</h3>
       <ul class="journal-list">
-${applications.filter(a => a.status === s).map(a => `        <li><a href="applications/${a.slug}.html"><b>${a.title}</b><span>${a.line}</span>${a.drawing ? '' : `<img class="row-photo" src="assets/img/${a.image.startsWith('x/') ? '' : 'a/'}${a.image}-720.webp" alt="" loading="lazy">`}</a></li>`).join('\n')}
+${applications.filter(a => a.status === s).map(a => `        <li><a href="applications/${a.slug}.html"><b>${a.title}</b><span>${a.line}</span>${`<img class="row-photo" src="assets/img/${a.image.startsWith('x/') ? '' : 'a/'}${a.image}-720.webp" alt="" loading="lazy">`}</a></li>`).join('\n')}
       </ul>
     </div>`).join('\n    '),
   filters: () => `<form class="filters" aria-label="Filter experiments">
@@ -100,20 +100,11 @@ ${experiments.map(e => `    <li class="exp" data-type="${e.type}"${e.wrong ? ' d
   </ul>`
 };
 
-render.farm = farm;
-render.hollow = () => {
-  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const tones = ['#B99563', '#CBAA78', '#A5814F', '#DCC49B', '#8C6B40'];
-  const grains = (h, id) => `<pattern id="${id}" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="${h}"/>${Array.from({ length: 150 }, () => `<circle cx="${(rnd() * 80).toFixed(1)}" cy="${(rnd() * 80).toFixed(1)}" r="${(1.3 + rnd() * 2).toFixed(1)}" fill="${tones[Math.floor(rnd() * 5)]}"/>`).join('')}</pattern>`;
-  return [['Empty', 'The sand pushes in from every side and nothing pushes back. The shape folds.', false], ['Filled with sand', 'The sand inside pushes back while the layers fuse, so the shape stays open.', true]].map(([t, d, filled], i) => {
-    const s = hollowShape(1, filled);
-    return `<figure class="is-pressed"><svg viewBox="0 0 400 380" role="img" aria-label="${filled ? 'A cup of film filled with sand keeps its shape when buried' : 'An empty cup of film is pressed flat when buried'}"><defs>${grains('#C9AE88', 'grain-' + i)}</defs><rect class="hollow-sand" y="74" width="400" height="640" fill="url(#grain-${i})"/><path class="hollow-air" d="${s.inside}"/>${filled ? `<path class="hollow-fill" d="${s.inside}" fill="url(#grain-${i})"/>` : ''}${s.walls.map(w => `<path class="hollow-wall" d="${w}"/>`).join('')}<path class="hollow-push" d="M20 190h52m-16-12 16 12-16 12M380 190h-52m16-12-16 12 16 12"/></svg><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`;
-  }).join('\n    ');
-};
+render.farm = () => farm(44, 35);
 
 function detail(e, i) {
   const next = experiments[(i + 1) % experiments.length], f = `assets/img/x/${e.slug}`;
-  const zoom = `<a class="zoom-open" href="${f}-1-2400.webp">${img(e, 1, '(min-width:900px) 58vw, 100vw', true)}<span>Look closer</span></a>`;
+  const zoom = `<a class="zoom-open" data-light="${f}-1-light" href="${f}-1-2400.webp">${img(e, 1, '(min-width:900px) 58vw, 100vw', true)}<span>Look closer</span></a>`;
   return `  <article>
   <header class="piece-head" id="top">
     <div class="piece-photo">${zoom}</div>
@@ -158,7 +149,7 @@ ${e.captions.slice(1).map((c, n) => `      <li><figure><div class="photo">${img(
 
 function application(a, i) {
   const next = applications[(i + 1) % applications.length], list = x => x.map(t => `        <li>${t}</li>`).join('\n');
-  const [w, h] = a.drawing ? [800, 600] : a.image.startsWith('x/') ? sizes[a.image.slice(2)] : appSizes[a.image];
+  const [w, h] = a.image.startsWith('x/') ? sizes[a.image.slice(2)] : appSizes[a.image];
   const wide = w / h > 1.6;
   return `  <article>
   <header class="use-head wrap" id="top">
@@ -169,7 +160,7 @@ function application(a, i) {
 
   <section class="explore${wide ? ' explore-wide' : ''}" style="--ratio:${(w / h).toFixed(3)}" aria-label="Look at the details">
     <div class="explore-view"><div class="explore-move">
-      ${a.drawing ? `<div role="img" aria-label="${esc(a.alt)}">${read('partials/pod.html').trim()}</div>` : appImg(a.image, a.alt, wide ? '100vw' : '(min-width:900px) 58vw, 100vw', true)}
+      ${appImg(a.image, a.alt, wide ? '100vw' : '(min-width:900px) 58vw, 100vw', true)}
 ${a.points.map(([x, y, t], n) => `      <a class="point" href="#point-${n + 1}" style="--x:${x}%;--y:${y}%" aria-label="${n + 1}: ${esc(t)}"><span>${n + 1}</span></a>`).join('\n')}
     </div></div>
     <ol class="explore-list">
@@ -221,7 +212,7 @@ const blocks = {
 function related(to) {
   const slug = path.basename(to, '.html'), card = (image, meta, title) => `<li class="exp"><div class="photo">${image}</div>${meta}<h3><a href="${to}">${title}</a></h3></li>`, at = '(min-width:900px) 40vw, 100vw';
   if (to.startsWith('experiments/')) { const e = experiments.find(x => x.slug === slug); return card(img(e, 1, at), result(e), e.title); }
-  if (to.startsWith('applications/')) { const a = applications.find(x => x.slug === slug); return card(a.drawing ? read('partials/pod.html').trim() : appImg(a.image, '', at), state(a), a.title); }
+  if (to.startsWith('applications/')) { const a = applications.find(x => x.slug === slug); return card(appImg(a.image, '', at), state(a), a.title); }
   if (to.startsWith('journal/')) { const e = entries.find(x => x.to === to); return card(appImg(e.image, '', at), `<p class="meta"><span>Article</span><span>${day(e.date)}</span></p>`, e.title); }
   return card(appImg('x/ring-5', '', at), '<p class="meta"><span>Process</span></p>', 'Film, sand, heat: how it works');
 }
@@ -279,7 +270,7 @@ for (const file of fs.readdirSync(path.join(__dirname, 'src/pages')).filter(f =>
   const m = Object.fromEntries(meta.split('\n').map(l => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()]));
   write(file, m, body.replace(/^ *{{(\w+)}}\n/gm, (_, k) => `  ${(render[k] ? render[k]() : read(`partials/${k}.html`)).trim()}\n`));
 }
-applications.forEach((a, i) => write(`applications/${a.slug}.html`, { title: `${a.title} | Plasticrete`, description: a.line, class: 'use', scripts: a.rings ? 'points rings' : 'points' }, application(a, i)));
-experiments.forEach((e, i) => write(`experiments/${e.slug}.html`, { title: `${e.title} | Plasticrete`, description: e.line, class: 'piece', scripts: 'specimen' }, detail(e, i)));
+applications.forEach((a, i) => write(`applications/${a.slug}.html`, { title: `${a.title} | Plasticrete`, description: a.line, class: 'use', scripts: ['points', a.rings && 'rings', a.veneer && 'sequence'].filter(Boolean).join(' ') }, application(a, i)));
+experiments.forEach((e, i) => write(`experiments/${e.slug}.html`, { title: `${e.title} | Plasticrete`, description: e.line, class: 'piece', scripts: 'specimen light' }, detail(e, i)));
 
 for (const slug of Object.keys(articles)) { const e = entries.find(x => x.to === `journal/${slug}.html`); write(e.to, { title: `${e.title} | Plasticrete`, description: e.line, class: 'reading' }, article(slug)); }

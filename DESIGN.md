@@ -92,7 +92,11 @@ It ends by changing into the **real photograph** of the finished ring, with a li
 | Experiments | A second real view slides in on hover | Turning a piece over |
 | Sea trial | Water rises over the text as you scroll | Going under |
 | Concept render | Opens through a growing hexagon | Looking out of a pod |
-| Process page | A cross-section is wrapped, buried, fused and cooled as you scroll | Seeing inside the sand |
+| Farm year (home) | A rendered bale is wrapped, snowed on, torn open and left as dirty film as you scroll | Where the waste comes from |
+| Process page | A rendered ring, cut in half, is wrapped, buried, fused and cooled as you scroll | Seeing inside the sand |
+| Hollow shapes | Two cups are buried: the empty one is crushed, the filled one holds | Why there is sand inside |
+| Panel (concept) | Five layers close into one board | How a panel could be built |
+| Large real photos | The light follows the pointer, or the scroll on phones | Turning a piece under a lamp |
 | Experiments wall | Pieces slide to new places when filtered | Sorting samples on a table |
 | Contact | Photo, questions and form change with the chosen visitor | Everybody brings something different |
 | Safety | Evidence bars fill only as far as a claim has got | Honest progress |
@@ -167,7 +171,9 @@ Making an object is not the same as testing it, so the two are kept apart. The s
 
 Available now in the published archive: ring sequence, bamboo joint, wrapped bottles, tool handles, cut cross-sections, surface close-ups, sand and thermometer.
 
-Still needed: hammer head, coffee-cup modules, harbor test pod, portrait of Pete, and original full-size files.
+**Renders.** Used only for what no photo can show: the farm year, the inside of the sand, the harbor pod until there is a photo, and concepts. Every one is labelled "Computer render" next to the picture. A render never stands in for a finished piece: those are always real photos. The moving light on photos stays gentle and is named as an added effect.
+
+Still needed: used farm film on a farm, hammer head, coffee-cup modules, harbor test pod, portrait of Pete, and original full-size files.
 
 ## 10. Components
 

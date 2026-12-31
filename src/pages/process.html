@@ -2,41 +2,40 @@
 title: Process | Plasticrete
 description: How layers of thin plastic film are wrapped, buried in hot sand and fused into a rigid solid.
 class: inner page-process
-scripts: cutaway hollow
+scripts: sequence light
 -->
   <section class="opener" id="top">
-    <div class="opener-photo"><img src="assets/img/ring-in-pan-1280.webp" srcset="assets/img/ring-in-pan-720.webp 720w, assets/img/ring-in-pan-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="A film-wrapped ring in a pan, inside a larger pot of sand" fetchpriority="high"></div>
+    <div class="opener-photo" data-light="assets/img/ring-in-pan-light"><img src="assets/img/ring-in-pan-1280.webp" srcset="assets/img/ring-in-pan-720.webp 720w, assets/img/ring-in-pan-1280.webp 1280w" sizes="(min-width:900px) 60vw, 100vw" width="1280" height="1600" alt="A film-wrapped ring in a pan, inside a larger pot of sand" fetchpriority="high"></div>
     <div class="opener-text">
       <h1><b style="--w:200">From</b> <b style="--w:260">loose</b> <b style="--w:380">film</b> <b style="--w:560">to</b> <b style="--w:760">solid</b> <b style="--w:900">form.</b></h1>
       <p class="lead">Film, sand, heat and time. Here is what happens where nobody can see it.</p>
       <p class="actions"><a class="button" href="#inside">Look inside the sand</a></p>
     </div>
-    <p class="opener-caption">Wrapped ring, ready for hot sand.</p>
+    <p class="opener-caption">Wrapped ring, ready for hot sand. <span class="light-hint">Move across the photo to shift the light, an added effect.</span></p>
   </section>
 
-  <section class="cutaway" id="inside" aria-labelledby="inside-title">
+  <section class="cutaway" id="inside" aria-labelledby="inside-title" data-sequence="assets/img/r/ring/" data-count="36" data-mode="pin" data-show=".76">
     <h2 class="sr" id="inside-title">Inside the sand</h2>
     <div class="cutaway-stage">
-      <div class="cutaway-view" aria-hidden="true"><canvas></canvas>
+      <div class="cutaway-view" aria-hidden="true"><canvas class="sequence-view"></canvas>
         <ul class="cutaway-tags"><li>Sand skin</li><li>Fused film</li><li>Cardboard form</li></ul>
-        <p>Cut through one side of the ring. Not to scale.</p>
+        <p>Computer render of the ring, cut in half. Not to scale.</p>
       </div>
       <ol class="cutaway-steps">
-        <li class="is-active" data-at=".22"><h3 style="--w:250">Wrap</h3><p>Film is wound around a cardboard form, each turn overlapping the last. There is still air between the layers.</p></li>
-        <li data-at=".46"><h3 style="--w:420">Bury</h3><p>Hot sand is poured in until the piece is covered on every side. The grains press the loose layers together.</p></li>
-        <li data-at=".72"><h3 style="--w:640">Fuse</h3><p>Heat travels from the sand inward. Layer by layer the film softens, the air closes up and the layers become one.</p></li>
-        <li data-at="1"><h3 style="--w:900">Cool</h3><p>Everything is left alone until it is cool. The loose sand falls away. The grains touching the film stay for good.</p></li>
+        <li class="is-active" data-at=".22"><img src="assets/img/r/ring-wrap.webp" width="700" height="700" alt="Computer render: film wound loosely around a cardboard form" loading="lazy"><h3 style="--w:250">Wrap</h3><p>Film is wound around a cardboard form, each turn overlapping the last. There is still air between the layers.</p></li>
+        <li data-at=".46"><img src="assets/img/r/ring-bury.webp" width="700" height="700" alt="Computer render: the wrapped form covered in sand" loading="lazy"><h3 style="--w:420">Bury</h3><p>Hot sand is poured in until the piece is covered on every side. The grains press the loose layers together.</p></li>
+        <li data-at=".72"><img src="assets/img/r/ring-fuse.webp" width="700" height="700" alt="Computer render: layers of film closing up from the outside in" loading="lazy"><h3 style="--w:640">Fuse</h3><p>Heat travels from the sand inward. Layer by layer the film softens, the air closes up and the layers become one.</p></li>
+        <li data-at="1"><img src="assets/img/r/ring-cool.webp" width="700" height="700" alt="Computer render: the fused ring with a skin of sand grains" loading="lazy"><h3 style="--w:900">Cool</h3><p>Everything is left alone until it is cool. The loose sand falls away. The grains touching the film stay for good.</p></li>
       </ol>
+      <p class="cutaway-note">Computer renders of the ring, cut in half. Not to scale.</p>
     </div>
   </section>
 
   <section class="hollow" id="hollow" aria-labelledby="hollow-title">
     <div class="wrap">
       <div class="section-head"><h2 id="hollow-title">Hollow shapes need something to push back.</h2><p>Not every piece has a form inside. A cup of wrapped film, closed at one end, gets filled with sand before it is buried. A bit of reused wire stops it unwrapping.</p></div>
-      <div class="hollow-pair">
-    {{hollow}}
-      </div>
-      <p class="hollow-note">Drawn from Pete’s explanation. Not to scale.</p>
+  {{hollow}}
+      <p class="hollow-note">Computer render, made from Pete’s explanation. Not to scale.</p>
     </div>
   </section>
 
