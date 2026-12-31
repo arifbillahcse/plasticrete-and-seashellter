@@ -23,7 +23,7 @@
     timer = setInterval(() => {
       n += 1;
       show(n);
-      if (n === 3) clearInterval(timer);
+      if (n === 4) clearInterval(timer);
     }, 2800);
   }, { threshold: 0.45 }).observe(view);
 })();
