@@ -188,7 +188,7 @@
     var fade = 1 - ramp(1.82, 2.02, s);
     if (fade > 0) {
       gl.useProgram(film.p); gl.bindVertexArray(sheetGeo);
-      gl.uniform2f(film.u.uScale, sx, sy); gl.uniform2f(film.u.uCenter, cx + lift * .5 * sx, cy + lift * sy); gl.uniform2fv(film.u.uR, R);
+      gl.uniform2f(film.u.uScale, sx, sy); gl.uniform2f(film.u.uCenter, cx + (small.matches ? lift * .5 : .24 * (1 - ramp(.1, .9, s))) * sx, cy + lift * sy); gl.uniform2fv(film.u.uR, R);
       gl.uniform1f(film.u.uTime, time); gl.uniform1f(film.u.uGather, gather); gl.uniform1f(film.u.uFade, fade);
       gl.uniform1f(film.u.uSpread, (small.matches ? 1 : 1.05) - .45 * ramp(.2, 1, s));
       SHEETS.forEach(function (sh, i) {
