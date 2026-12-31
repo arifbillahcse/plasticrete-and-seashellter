@@ -153,6 +153,7 @@ h1 b { font-weight: var(--w); }
 .animated .step h2 { font-size: clamp(56px, 6vw, 88px); line-height: 1; }
 .animated .step h2 span { display: block; font-size: 24px; margin: 0 0 var(--s2); letter-spacing: 0; }
 .animated .stage-caption { display: block; position: absolute; z-index: 2; right: var(--gutter); bottom: 14px; padding: 6px 0 6px 12px; background: var(--paper); font: 400 15px/1.4 var(--display); color: var(--stone); }
+@media (min-width: 900px) and (max-width: 1199px) { .animated .hero .lead { max-width: 23em; } }
 .step-nav { display: none; }
 @media (min-width: 900px) and (min-height: 641px) {
   .animated .step-nav { display: flex; gap: var(--s4); position: absolute; z-index: 3; left: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); bottom: 10px; }
