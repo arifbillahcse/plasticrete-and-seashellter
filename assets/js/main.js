@@ -27,16 +27,6 @@
     });
   }
 
-  // Sign-up in the footer. Preview only: checks the address, sends nothing.
-  var signup = document.querySelector('.signup');
-  signup.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var mail = signup.elements.signup, ok = mail.value.trim() !== '' && mail.validity.valid;
-    mail.setAttribute('aria-invalid', String(!ok));
-    signup.querySelector('[role=status]').textContent = ok ? 'This is a design preview, so you were not signed up.' : 'Enter an email address, like name@example.com.';
-    if (!ok) mail.focus();
-  });
-
   // Contact form. Preview only: checks the fields, sends nothing.
   var form = document.querySelector('.form');
   if (!form) return;

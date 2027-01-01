@@ -61,7 +61,7 @@ module.exports = [
     story: ['Before anyone talks about homes on water, one small pod has to survive a year in it.', 'It is the only step between the workshop samples and the large ideas that is happening right now.'],
     known: ['The pod is in the water'],
     open: ['What a year of salt water does to it', 'Which plants and animals settle on it', 'Whether any plastic comes loose in the water'],
-    shots: [], waiting: 'Photos from the harbor will follow during the year.',
+    shots: [], waiting: 'A photo of the pod in the harbor goes here as soon as there is one.',
     pieces: ['ring'], source: [sea + '2026/12/12/building-on-water-one-pod-at-a-time-growing-living-ecosystems-instead-of-dredging-the-seabed/', 'Read the December 2026 post']
   },
   {
