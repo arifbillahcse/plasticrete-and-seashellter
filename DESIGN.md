@@ -2,6 +2,9 @@
 
 Status: approved for the homepage preview (`index.html`). Applies to the static HTML/CSS/JS preview, and later to the Laravel version.
 
+
+> **Changed January 2027.** Pete asked for something real. The homepage no longer follows the animated plan below: only real photos, clips and facts, one typeface, white page, no scroll effects and no renders. If he approves, the other pages follow and this document is rewritten.
+
 ## 1. The idea
 
 **Loose becomes solid.** The site behaves like the material. At the top of the homepage things are light, thin and drifting. By the end they are heavy, still and square.

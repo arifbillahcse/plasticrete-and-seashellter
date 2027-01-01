@@ -21,7 +21,9 @@ node build.js
 | `src/pages/` | Content of each page |
 | `src/data/experiments.js` | The 12 experiments: facts, story, captions, source post |
 | `experiments/` | One generated page per experiment |
-| `src/farm.js` | Text and stills of the farm year on the homepage |
+| `assets/css/home.css`, `assets/js/clips.js` | The homepage only: plain layout, real photos and clips, no scroll effects |
+| `assets/video/`, `assets/img/v/` | Pete's own workshop clips (sound removed) and stills from his YouTube videos |
+| `src/farm.js` | Farm year scene. Not used since the homepage was rebuilt with real photos; kept until the new direction is approved |
 | `src/data/audiences.js` | Contact page: questions, links and form fields for each kind of visitor |
 | `src/data/evidence.js` | Safety page: how far each claim has got |
 | `src/data/journal.js` | Every journal entry: date, topic, picture and where it leads |

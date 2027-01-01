@@ -1,0 +1,71 @@
+/* Homepage: a plain workshop record. Real photos and clips, one typeface, no scroll effects. */
+.home { --paper: #fff; --charcoal: #1b1b1a; --stone: #5c5c58; --line: #cfcfca; font: 400 17px/1.55 var(--display); }
+.home main > section { padding-block: 36px; }
+.home h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -.025em; }
+.home h2 { font-size: clamp(25px, 2.4vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+.home :is(img, video) { display: block; width: 100%; }
+.home video { height: auto; background: #1b1b1a; }
+.home figcaption { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--stone); }
+.home main p a, .home main li a { text-underline-offset: 3px; }
+.intro { max-width: 44em; margin-top: 10px; }
+.after { margin-top: 20px; }
+
+.top { display: grid; gap: 28px; }
+.home main > .top { padding-top: 24px; }
+.top-text p { margin-top: 16px; max-width: 34em; }
+.home .top .caution { padding-left: 14px; border-left: 4px solid var(--brick); font-size: 16px; }
+
+.ring-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; margin-top: 24px; counter-reset: n; }
+.ring-steps img { aspect-ratio: 4/5; object-fit: cover; }
+.ring-steps figcaption b { display: block; color: var(--charcoal); font-weight: 600; }
+
+.inside { display: grid; gap: 28px; margin-top: 24px; }
+.clips { display: grid; gap: 28px; margin-top: 24px; align-items: start; }
+.clips .tall { max-width: 300px; }
+
+.pieces { margin-top: 24px; border-top: 1px solid var(--line); }
+.pieces li { position: relative; display: grid; grid-template-columns: 112px 1fr; gap: 4px 16px; align-content: start; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.pieces img { grid-row: 1 / 5; width: 112px; height: 112px; object-fit: cover; }
+.pieces h3 { font-size: 19px; line-height: 1.25; font-weight: 600; }
+.pieces h3 a { color: inherit; text-decoration: none; }
+.pieces h3 a::after { content: ""; position: absolute; inset: 0; }
+.pieces li:hover h3 a { text-decoration: underline; text-underline-offset: 3px; }
+.pieces h3 a:focus-visible { outline: 0; } .pieces h3 a:focus-visible::after { outline: 3px solid var(--blue); }
+.pieces p { font-size: 16px; line-height: 1.45; }
+.pieces .when { color: var(--stone); }
+.pieces .bad { color: var(--brick); font-weight: 600; }
+
+.tubes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; margin-top: 24px; }
+.tubes a { display: block; color: inherit; text-decoration: none; }
+.tubes img { aspect-ratio: 3/4; object-fit: cover; }
+.tubes b { display: block; margin-top: 8px; font-weight: 600; font-size: 16px; line-height: 1.35; text-decoration: underline; text-underline-offset: 3px; }
+.tubes span { color: var(--stone); font-size: 15px; }
+
+.unknown, .pete, .write { display: grid; gap: 20px 40px; align-items: start; }
+.unknown li { padding-block: 12px; border-top: 1px solid var(--line); }
+.unknown div > p { padding-top: 16px; border-top: 1px solid var(--line); }
+.pete h2 { margin-bottom: 20px; }
+.pete blockquote { margin-bottom: 20px; }
+.pete blockquote p { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; }
+.pete footer { margin-top: 4px; font-size: 15px; }
+.pete div > p { margin-top: 14px; max-width: 36em; }
+.write h2 + p { margin-top: 10px; }
+.home .footer-mark { display: none; }
+.home .site-footer { margin-top: 36px; }
+
+@media (min-width: 640px) { .ring-steps, .tubes { grid-template-columns: repeat(3, 1fr); } .clips { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) {
+  .home { font-size: 18px; }
+  .home main > section { padding-block: 52px; }
+  .top { grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+  .ring-steps { grid-template-columns: repeat(7, 1fr); gap: 14px; }
+  .inside { grid-template-columns: 1.9fr 1fr; gap: 20px; }
+  .clips { grid-template-columns: 16fr 16fr 5.06fr; gap: 20px; }
+  .clips .tall { max-width: none; }
+  .pieces { columns: 2; column-gap: 48px; border-top: 0; }
+  .pieces li { break-inside: avoid; }
+  .pieces li, .pieces li:last-child { border-bottom: 0; border-top: 1px solid var(--line); }
+  .tubes { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .unknown, .write { grid-template-columns: 4fr 8fr; }
+  .pete { grid-template-columns: 5fr 7fr; }
+}
