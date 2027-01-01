@@ -1,0 +1,81 @@
+<!--
+title: Workshops | Plasticrete
+description: Small, hands-on days with used plastic film and hot sand in Stamford, New York.
+class: inner page-workshops
+scripts: workshops
+sample: yes
+-->
+  <section class="opener" id="top">
+    <div class="opener-photo"><img src="assets/img/a/cross-sand-1600.webp" srcset="assets/img/a/cross-sand-720.webp 720w, assets/img/a/cross-sand-1600.webp 1080w" sizes="(min-width:900px) 50vw, 100vw" width="1080" height="1076" alt="Two crossed bamboo strips wrapped in clear film, lying on a pan of sand" fetchpriority="high"></div>
+    <div class="opener-text">
+      <h1><b style="--w:250">Bring</b> <b style="--w:520">a bag.</b> <b style="--w:900">Make something.</b></h1>
+      <p class="lead">Small, hands-on days with used film, warm company and very hot sand.</p>
+      <p class="actions"><a class="button" href="#dates">See the dates</a></p>
+    </div>
+    <p class="opener-caption">A bamboo joint, wrapped and ready for the sand.</p>
+  </section>
+
+  <section class="wrap dates" id="dates" aria-labelledby="dates-title">
+    <div class="section-head">
+      <h2 id="dates-title">Coming up</h2>
+      <p>All days are in Stamford, New York. <span class="sample">Sample dates</span></p>
+    </div>
+  {{events}}
+  </section>
+
+  <section class="ways" aria-labelledby="day-title">
+    <div class="wrap">
+      <h2 id="day-title">How the day goes</h2>
+      <ol>
+        <li><h3>Sort</h3><p>Everyone empties their bags. We look at what kind of film it is and put aside anything that should not be heated.</p></li>
+        <li><h3>Wrap</h3><p>Choose a form and wind the film around it, layer over layer. This takes longer than you think.</p></li>
+        <li><h3>Wait</h3><p>The host handles the heat and the hot sand. You stand back, eat lunch and ask questions.</p></li>
+        <li><h3>Look</h3><p>Once it is cool, the sand comes off. Some pieces work and some don’t. Both are worth keeping.</p></li>
+      </ol>
+      <p class="ways-note"><span class="sample">Sample text</span> Read <a href="safety.html">safety and limits</a> before you come.</p>
+    </div>
+  </section>
+
+  <section class="wrap past" aria-labelledby="past-title">
+    <div class="section-head">
+      <h2 id="past-title">From earlier workshops</h2>
+      <p>Real pieces and notes from the years in Brooklyn.</p>
+    </div>
+    <div class="app-row">
+      <article class="app"><div class="photo"><img src="assets/img/x/workshop-sample-1-720.webp" width="720" height="960" alt="Cut edge of a sample with pale fused film above a sandy face" loading="lazy"></div><p class="meta"><span class="status status-made">Made</span> April 2023</p><h3><a href="experiments/workshop-sample.html">Three-film sample</a></h3><p>Three kinds of film in one piece, cut to show the edge.</p></article>
+      <article class="app"><div class="photo"><img src="assets/img/a/cross-720.webp" width="720" height="896" alt="Two bamboo strips joined by a sandy knot of fused film" loading="lazy"></div><p class="meta"><span class="status status-made">Made</span> May 2023</p><h3><a href="applications/connectors.html">A joint</a></h3><p>Two crossed poles, narrow film and a tray of sand.</p></article>
+      <article class="app"><div class="photo"><img src="assets/img/a/broom-720.webp" width="720" height="957" alt="A broom standing in a cardboard form above a pan of sand" loading="lazy"></div><p class="meta"><span class="status status-made">Made</span> July 2022</p><h3><a href="applications/repairs.html">A grip for a broom</a></h3><p>One week back in the Brooklyn shop.</p></article>
+    </div>
+  </section>
+
+  <section class="contact" id="book" aria-labelledby="book-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="book-title">Save me a place.</h2>
+        <p>Tell us which day, and what you would like to make. Pete writes back to confirm.</p>
+      </div>
+      <form class="form" novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field field-full"><label for="f-day">Which day?</label>
+  {{eventselect}}
+        </div>
+        <div class="field field-full"><label for="f-message">What would you like to make?</label><textarea id="f-message" name="message" rows="4" required></textarea></div>
+        <div class="field-full"><button class="button" type="submit">Ask for a place</button></div>
+        <p class="form-status field-full" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap before" aria-labelledby="before-title">
+    <div><h2 id="before-title">Good to know</h2><p class="before-note"><span class="sample">Sample answers</span></p></div>
+    <div>
+      <details><summary>What should I wear?</summary><p>Closed shoes, long trousers and cotton sleeves. No synthetic clothes near the heat.</p></details>
+      <details><summary>Which plastic can I bring?</summary><p>Clean, dry, thin film: pallet wrap, shopping bags, newspaper bags. Nothing marked with a 3, and nothing you can’t identify.</p></details>
+      <details><summary>Can children come?</summary><p>Yes, with an adult. They can sort and wrap. Only the host goes near the hot sand.</p></details>
+      <details><summary>Can I take my piece home?</summary><p>Yes, as soon as it is cool. Please don’t use it for food, or to hold anyone up.</p></details>
+      <details><summary>Could you come to us?</summary><p>Perhaps. Schools, studios and farms can <a href="contact.html#maker">write and ask</a>.</p></details>
+    </div>
+  </section>
+
+  <a class="next" href="journal.html"><span class="wrap"><span>Next</span><b>Journal</b></span></a>

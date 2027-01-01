@@ -61,6 +61,7 @@ node build.js
 - The contact form checks its fields but sends nothing.
 - `404.html` uses relative addresses so that it works from a folder. On a server, give its links and files addresses that start with `/`.
 - The page is marked `noindex`. Remove that tag when the site goes live.
+- Workshop dates, workshop answers and the privacy text are invented for the preview and tagged "Sample". Replace them, or set `on` to `false` in `src/data/samples.js` and run `node build.js` to remove them.
 - Photographs and renders come from Pete Abrams' public blogs. Confirm permission, and credit for the renders, before launch.
 - Photographs still needed: repaired hammer head, coffee-cup modules, harbor test pod, portrait of Pete.
 
