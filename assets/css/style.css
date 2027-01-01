@@ -274,23 +274,17 @@ h1 b { font-weight: var(--w); }
   .photo .alt { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path .55s var(--ease); }
   .exp:hover .alt, .exp:focus-within .alt { clip-path: inset(0); }
 }
-@supports (animation-timeline: view()) {
-  @media (min-width: 900px) {
-    .motion .exp-b, .motion .exp-d { animation: drift linear both; animation-timeline: view(); }
-    .motion .exp-c, .motion .exp-e { animation: drift-more linear both; animation-timeline: view(); }
-  }
-}
-@keyframes drift { from { translate: 0 40px; } to { translate: 0 -40px; } }
-@keyframes drift-more { from { translate: 0 90px; } to { translate: 0 -50px; } }
 .more { margin-top: var(--s6); }
 .journal .more { margin-top: var(--s5); } .about .more { margin-top: var(--s4) !important; }
 .exp p:last-child { margin-top: 6px; max-width: 32em; }
+/* Photos stay inside the page width and never grow taller than the screen */
+.exp-grid .photo img { max-height: min(78vh, 680px); max-height: min(78svh, 680px); object-fit: cover; }
+@media (min-width: 600px) and (max-width: 899px) { .exp-grid { grid-template-columns: 1fr 1fr; } .exp-lead { grid-column: 1 / -1; } .exp-lead .photo img { max-height: min(60svh, 560px); } .exp-grid .exp:not(.exp-lead) .photo img { aspect-ratio: 4/5; } }
 @media (min-width: 900px) {
-  .exp-grid { grid-template-columns: repeat(12, 1fr); row-gap: var(--s7); }
-  .exp-lead { grid-column: 1 / 8; grid-row: 1 / 3; margin-left: calc(-1 * max(var(--gutter), (100vw - 1360px) / 2 + var(--gutter))); }
-  .exp-lead > :not(.photo) { margin-left: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); }
-  .exp-b { grid-column: 9 / 13; } .exp-c { grid-column: 8 / 12; align-self: end; }
-  .exp-d { grid-column: 2 / 6; } .exp-e { grid-column: 7 / 13; margin-top: var(--s7); }
+  .exp-grid { grid-template-columns: repeat(12, 1fr); row-gap: var(--s6); }
+  .exp-lead { grid-column: 1 / 8; }
+  .exp-b { grid-column: 9 / 13; } .exp-c { grid-column: 1 / 5; } .exp-d { grid-column: 5 / 9; } .exp-e { grid-column: 9 / 13; }
+  .exp-grid .exp:not(.exp-lead) .photo img { aspect-ratio: 4/5; }
 }
 .exp-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4) var(--s6); margin-top: var(--s7); padding-top: var(--s4); border-top: 2px solid var(--charcoal); }
 .exp-end p { flex: 1 1 20em; max-width: 30em; }
