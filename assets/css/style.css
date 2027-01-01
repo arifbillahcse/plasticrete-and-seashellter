@@ -193,6 +193,17 @@ h1 b { font-weight: var(--w); }
 .section-head h2 { max-width: 14em; }
 @media (min-width: 900px) { .section-head { grid-template-columns: 8fr 4fr; align-items: end; } }
 
+/* The bales: one still picture, text on the empty ground at the right */
+.bales { background: var(--paper); }
+.bales img { display: block; width: 100%; height: auto; background: var(--sand); }
+.bales-text { padding: var(--s5) var(--gutter) 0; }
+.bales-text p { max-width: 27em; margin-top: var(--s3); } .bales-text .bales-note { font: 400 15px/1.4 var(--display); color: #5A5449; }
+@media (min-width: 900px) {
+  .bales { position: relative; }
+  .bales img { height: min(56.25vw, 100vh - 64px); height: min(56.25vw, 100svh - 64px); min-height: 520px; object-fit: cover; object-position: 50% 0; }
+  .bales-text { position: absolute; right: 0; bottom: 0; width: min(430px, 38vw); box-sizing: content-box; padding: var(--s4) max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))) var(--s3) var(--s5); background: var(--paper); }
+}
+
 /* Status labels: shape and word carry the meaning */
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font: 400 15px/1.4 var(--display); color: var(--stone); }
 .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--charcoal); }

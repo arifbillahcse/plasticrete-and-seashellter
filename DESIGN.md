@@ -83,6 +83,8 @@ It ends by changing into the **real photograph** of the finished ring, with a li
 - On phones: same four stages, simpler drawing, less sand.
 - With reduced motion turned on: four still pictures in a row, with the same text.
 
+The bales after the farm year are one still picture, on purpose: a quiet stop between two moving scenes.
+
 **Other motion always comes from the material:**
 
 | Where | Effect | Idea |
